@@ -1,0 +1,5300 @@
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime1(...)
+	return nil
+end
+
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime2(...)
+	return nil
+end
+
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime3(...)
+	return nil
+end
+
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime4(...)
+	return nil
+end
+
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime5(...)
+	return nil
+end
+
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime6(...)
+	return nil
+end
+
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime7(...)
+	return nil
+end
+
+-- unresolved Luraph runtime helper; preserved as a safe stub
+local function luraph_runtime8(...)
+	return nil
+end
+
+local shkey
+
+do
+	local request = rawget(getfenv(), "request") or syn and syn.request or http and http.request or fluxus and fluxus.request
+	local request2
+
+	if request then
+		request2 = request
+	else
+		request2 = getgenv and getgenv().request
+	end
+
+	if type(request2) ~= "function" then
+		request2 = function()
+			return nil
+		end
+	end
+
+	local HttpService = game:GetService("HttpService")
+	shkey = {}
+	local service = "counterblox"
+	local str = "1153040"
+	local str2 = "namew"
+	local str3 = "https://api.jnkie.com/api/v1/whitelist/verifyOpen"
+	local n = 60
+	local n2 = 3
+
+	local tbl = {
+		KEY_INVALID = true,
+		KEY_EXPIRED = true,
+		KEY_INVALIDATED = true,
+		ALREADY_USED = true,
+		HWID_BANNED = true,
+		HWID_MISMATCH = true,
+		SERVICE_NOT_FOUND = true,
+		SERVICE_MISMATCH = true,
+		PREMIUM_REQUIRED = true,
+	}
+
+	local flag = nil
+	local v = nil
+
+	local function fn()
+		if flag ~= nil then
+			return flag
+		end
+
+		local ok, result = pcall(function()
+			return loadstring(game:HttpGet("https://jnkie.com/sdk/library.lua"), "@jd")()
+		end)
+
+		if ok and type(result) == "table" and type(result.check_key) == "function" then
+			local v2 = str
+			local v3 = str2
+			result.service = service
+			result.identifier = v2
+			result.provider = v3
+			flag = result
+		else
+			flag = false
+		end
+
+		return flag
+	end
+
+	local function fn2(arg)
+		local ok, result = pcall(request2, {
+			Url = str3,
+			Method = "POST",
+			Headers = { ["Content-Type"] = "application/json" },
+			Body = HttpService:JSONEncode({ key = arg, service = service, identifier = str }),
+		})
+
+		if not ok or type(result) ~= "table" then
+			return { valid = false, error = "ERROR" }
+		end
+
+		if result.StatusCode ~= 200 then
+			return { valid = false, error = "http " .. tostring(result.StatusCode) }
+		end
+
+		local ok2, result2 = pcall(function()
+			return HttpService:JSONDecode(result.Body)
+		end)
+
+		if not ok2 or type(result2) ~= "table" or result2.valid == nil then
+			return { valid = false, error = "ERROR" }
+		end
+		return result2
+	end
+
+	local function fn3(arg)
+		if type(arg) ~= "string" or #arg < 8 or arg == "nil" then
+			return { valid = false, error = "KEY_INVALID" }
+		end
+		local v2 = fn()
+
+		if v2 then
+			local ok, result = pcall(v2.check_key, arg)
+			if ok and type(result) == "table" and result.valid ~= nil then
+				return result
+			end
+		end
+
+		return fn2(arg)
+	end
+
+	local function fn4(arg)
+		return tostring(arg.error or arg.message or "ERROR")
+	end
+
+	local function fn5(reason)
+		shkey.alive = false
+		shkey.reason = reason
+
+		if type(v) == "function" then
+			pcall(v)
+		else
+			local value = rawget(getgenv(), "shitaroebet")
+
+			if value then
+				pcall(function()
+					value:unload()
+				end)
+
+				getgenv().shitaroebet = nil
+			end
+		end
+
+		pcall(function()
+			local localPlayer = game:GetService("Players").LocalPlayer
+
+			if localPlayer then
+				localPlayer:Kick("invalid key shitaro.lol")
+			end
+		end)
+	end
+
+	shkey.bind = function(arg)
+		if type(arg) == "function" then
+			v = arg
+		end
+	end
+
+	shkey.stop = function()
+		shkey.alive = false
+		local thread = shkey.thread
+		shkey.thread = nil
+
+		if thread and thread ~= coroutine.running() then
+			pcall(task.cancel, thread)
+		end
+	end
+
+	shkey.watch = function()
+		if shkey.thread then
+			return
+		end
+		shkey.alive = true
+		local tbl2 = { shkey = shkey, verify = fn3, fault = fn4, fatal = tbl, down = fn5, ivl = n, tol = n2 }
+		local wait = task.wait
+		local v2 = getgenv
+
+		local lib = loadstring([[local _r,_tw,_gg=...
+return function()
+local miss=0
+while _r.shkey.alive do
+    _tw(_r.ivl)
+    if not _r.shkey.alive then break end
+    local r=_r.verify(_r.shkey.value)
+    if r.valid then
+        miss=0
+        _gg().JD_IS_PREMIUM=r.is_premium==true
+    else
+        local e=_r.fault(r)
+        if _r.fatal[e]then _r.down(e);break end
+        miss=miss+1
+        if miss>=_r.tol then _r.down(e);break end
+    end
+end
+_r.shkey.thread=nil
+end]])(tbl2, wait, v2)
+
+		shkey.thread = task.spawn(lib)
+	end
+
+	shkey.open = function()
+		local value = rawget(getgenv(), "SHKEY")
+
+		if type(value) == "table" and type(value.stop) == "function" then
+			pcall(value.stop)
+		end
+
+		local value2 = rawget(getgenv(), "SCRIPT_KEY")
+
+		if type(value2) ~= "string" or #value2 < 8 or value2 == "nil" then
+			shkey.reason = "KEY_INVALID"
+			fn5("KEY_INVALID")
+			return false
+		end
+
+		shkey.value = value2
+		local v2 = fn3(shkey.value)
+
+		if not v2.valid then
+			local v3 = fn4(v2)
+			shkey.reason = v3
+
+			if tbl[v3] then
+				fn5(v3)
+			else
+				warn("[jd] " .. v3)
+			end
+
+			return false
+		end
+
+		getgenv().SHKEY = shkey
+		local scriptKey = shkey.value
+		getgenv().SCRIPT_KEY = scriptKey
+		local jdIsPremium = v2.is_premium == true
+		getgenv().JD_IS_PREMIUM = jdIsPremium
+		getgenv().JD_REASON = tostring(v2.message or "KEY_VALID")
+		shkey.reason = getgenv().JD_REASON
+		shkey.watch()
+		return true
+	end
+end
+
+if not shkey.open() then
+	return
+end
+
+local rig = getgenv().rig
+
+if type(rig) == "table" and type(rig.unload) == "function" then
+	pcall(rig.unload)
+end
+
+local Players
+Players = game:GetService("Players")
+local RunService
+RunService = game:GetService("RunService")
+local ReplicatedStorage
+ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService
+UserInputService = game:GetService("UserInputService")
+local Workspace
+Workspace = game:GetService("Workspace")
+game:GetService("Stats")
+local Lighting
+Lighting = game:GetService("Lighting")
+local localPlayer
+localPlayer = Players.LocalPlayer
+local v, v2
+
+do
+	local function fn(arg)
+		local request = rawget(getfenv(), "request") or syn and syn.request or http and http.request
+		local request2
+
+		if request then
+			request2 = request
+		else
+			request2 = fluxus and fluxus.request
+		end
+
+		if not request2 then
+			request2 = getgenv and getgenv().request
+		end
+
+		if type(request2) ~= "function" then
+			return nil, "http request function unavailable"
+		end
+		local band = bit32.band
+		local bxor = bit32.bxor
+		local bnot = bit32.bnot
+		local rrotate = bit32.rrotate
+		local rshift = bit32.rshift
+		local char = string.char
+		local byte = string.byte
+		local rep = string.rep
+		local sub = string.sub
+		local concat = table.concat
+		local floor = math.floor
+
+		local tbl = {
+			1116352408,
+			1899447441,
+			3049323471,
+			3921009573,
+			961987163,
+			1508970993,
+			2453635748,
+			2870763221,
+			3624381080,
+			310598401,
+			607225278,
+			1426881987,
+			1925078388,
+			2162078206,
+			2614888103,
+			3248222580,
+			3835390401,
+			4022224774,
+			264347078,
+			604807628,
+			770255983,
+			1249150122,
+			1555081692,
+			1996064986,
+			2554220882,
+			2821834349,
+			2952996808,
+			3210313671,
+			3336571891,
+			3584528711,
+			113926993,
+			338241895,
+			666307205,
+			773529912,
+			1294757372,
+			1396182291,
+			1695183700,
+			1986661051,
+			2177026350,
+			2456956037,
+			2730485921,
+			2820302411,
+			3259730800,
+			3345764771,
+			3516065817,
+			3600352804,
+			4094571909,
+			275423344,
+			430227734,
+			506948616,
+			659060556,
+			883997877,
+			958139571,
+			1322822218,
+			1537002063,
+			1747873779,
+			1955562222,
+			2024104815,
+			2227730452,
+			2361852424,
+			2428436474,
+			2756734187,
+			3204031479,
+			3329325298,
+		}
+
+		local function fn2(arg2)
+			local n = #arg2
+			local n2 = n * 8 % 4294967296
+			local v3 = floor(n * 8 / 4294967296)
+			local str = arg2 .. "\128" .. rep("\0", (56 - (n + 1) % 64) % 64) .. char(floor(v3 / 16777216) % 256, floor(v3 / 65536) % 256, floor(v3 / 256) % 256, v3 % 256, floor(n2 / 16777216) % 256, floor(n2 / 65536) % 256, floor(n2 / 256) % 256, n2 % 256)
+			local create = table.create and table.create(64, 0) or {}
+			local n3 = 1779033703
+			local n4 = 3144134277
+			local n5 = 1013904242
+			local n6 = 2773480762
+			local n7 = 1359893119
+			local n8 = 2600822924
+			local n9 = 528734635
+			local n10 = 1541459225
+
+			for i = 1, #str, 64 do
+				for i2 = 0, 15 do
+					local n11 = i + i2 * 4
+					create[i2 + 1] = byte(str, n11) * 16777216 + byte(str, n11 + 1) * 65536 + byte(str, n11 + 2) * 256 + byte(str, n11 + 3)
+				end
+
+				for i2 = 17, 64 do
+					local v4 = create[i2 - 15]
+					local v5 = create[i2 - 2]
+					create[i2] = (create[i2 - 16] + bxor(rrotate(v4, 7), rrotate(v4, 18), rshift(v4, 3)) + create[i2 - 7] + bxor(rrotate(v5, 17), rrotate(v5, 19), rshift(v5, 10))) % 4294967296
+				end
+
+				local v4 = n7
+				local v5 = n8
+				local v6 = n9
+				local v7 = n10
+				local v8 = n3
+				local v9 = n4
+				local v10 = n5
+				local v11 = n6
+
+				for i2 = 1, 64 do
+					local v12 = tbl[i2]
+					local n11 = (v7 + bxor(rrotate(v4, 6), rrotate(v4, 11), rrotate(v4, 25)) + bxor(band(v4, v5), band(bnot(v4), v6)) + v12 + create[i2]) % 4294967296
+					local n12 = (v11 + n11) % 4294967296
+					local n13 = (n11 + (bxor(rrotate(v8, 2), rrotate(v8, 13), rrotate(v8, 22)) + bxor(band(v8, v9), band(v8, v10), band(v9, v10))) % 4294967296) % 4294967296
+					v7 = v6
+					v11 = v10
+					v6 = v5
+					v10 = v9
+					v5 = v4
+					v9 = v8
+					v4 = n12
+					v8 = n13
+				end
+
+				n3 = (n3 + v8) % 4294967296
+				n4 = (n4 + v9) % 4294967296
+				n5 = (n5 + v10) % 4294967296
+				n6 = (n6 + v11) % 4294967296
+				n7 = (n7 + v4) % 4294967296
+				n8 = (n8 + v5) % 4294967296
+				n9 = (n9 + v6) % 4294967296
+				n10 = (n10 + v7) % 4294967296
+			end
+
+			local function fn3(arg3)
+				return char(floor(arg3 / 16777216) % 256, floor(arg3 / 65536) % 256, floor(arg3 / 256) % 256, arg3 % 256)
+			end
+
+			return fn3(n3) .. fn3(n4) .. fn3(n5) .. fn3(n6) .. fn3(n7) .. fn3(n8) .. fn3(n9) .. fn3(n10)
+		end
+
+		local function fn3(arg2, arg3)
+			local v3
+
+			if #arg2 > 64 then
+				v3 = fn2(arg2)
+			else
+				v3 = arg2
+			end
+
+			if #v3 < 64 then
+				v3 ..= rep("\0", 64 - #v3)
+			end
+
+			local tbl2 = {}
+			local tbl3 = {}
+
+			for i = 1, 64 do
+				local v4 = byte(v3, i)
+				tbl2[i] = char(bxor(v4, 92))
+				tbl3[i] = char(bxor(v4, 54))
+			end
+
+			return fn2(concat(tbl2) .. fn2(concat(tbl3) .. arg3))
+		end
+
+		local function fn4(arg2)
+			local tbl2 = {}
+			local n = #arg2
+			local n2 = 1
+			local n3 = 0
+
+			while n2 <= n do
+				local v3 = byte(arg2, n2)
+				local v4 = byte(arg2, n2 + 1)
+				local v5 = byte(arg2, n2 + 2)
+				local n4 = v3 * 65536 + (v4 or 0) * 256 + (v5 or 0)
+				local n5 = n3 + 1
+				tbl2[n5] = sub("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", floor(n4 / 262144) + 1, floor(n4 / 262144) + 1)
+				n3 = n5 + 1
+				tbl2[n3] = sub("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", floor(n4 / 4096) % 64 + 1, floor(n4 / 4096) % 64 + 1)
+
+				if v4 then
+					n3 += 1
+					tbl2[n3] = sub("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", floor(n4 / 64) % 64 + 1, floor(n4 / 64) % 64 + 1)
+				end
+
+				if v5 then
+					n3 += 1
+					tbl2[n3] = sub("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", n4 % 64 + 1, n4 % 64 + 1)
+				end
+
+				n2 += 3
+			end
+
+			return concat(tbl2)
+		end
+
+		local tbl2 = {}
+
+		for i = 1, 64 do
+			tbl2[sub("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", i, i)] = i - 1
+		end
+
+		local function fn5(arg2)
+			local str = arg2:gsub("-", "+"):gsub("_", "/"):gsub("[^A-Za-z0-9+/=]", "")
+			local str2 = str .. rep("=", (4 - #str % 4) % 4)
+			local tbl3 = {}
+			local n = 0
+
+			for i = 1, #str2, 4 do
+				local n2 = (tbl2[sub(str2, i, i)] or 0) * 262144 + (tbl2[sub(str2, i + 1, i + 1)] or 0) * 4096 + (tbl2[sub(str2, i + 2, i + 2)] or 0) * 64 + (tbl2[sub(str2, i + 3, i + 3)] or 0)
+				n += 1
+				tbl3[n] = char(floor(n2 / 65536) % 256)
+
+				if sub(str2, i + 2, i + 2) ~= "=" then
+					n += 1
+					tbl3[n] = char(floor(n2 / 256) % 256)
+				end
+
+				if sub(str2, i + 3, i + 3) ~= "=" then
+					n += 1
+					tbl3[n] = char(n2 % 256)
+				end
+			end
+
+			return concat(tbl3)
+		end
+
+		local function fn6(arg2)
+			return (arg2:gsub("..", function(arg3)
+				return char(tonumber(arg3, 16))
+			end))
+		end
+
+		local v3 = fn6("02d417c2bd7b033a00d3c4e9fda43fc56761f68f516cf68a68a6110f2cb99e49")
+		local v4 = Random.new(tick() * 1000000 % 2147483647 + os.time())
+
+		local function fn7(arg2)
+			local tbl3 = {}
+
+			for i = 1, arg2 do
+				tbl3[i] = char(v4:NextInteger(0, 255))
+			end
+
+			return concat(tbl3)
+		end
+
+		local function fn8(arg2)
+			local tbl3 = {}
+
+			for i = 8, 1, -1 do
+				tbl3[i] = char(arg2 % 256)
+				arg2 = floor(arg2 / 256)
+			end
+
+			return concat(tbl3)
+		end
+
+		local function fn9(arg2)
+			return (string.gsub(arg2, "[^%w%-%._~/]", function(arg3)
+				return string.format("%%%02X", string.byte(arg3))
+			end))
+		end
+
+		return ((function(arg2, arg3, arg4)
+			local v5 = fn7(16)
+			local v6 = fn8(os.time())
+			local v7 = fn4(v5 .. v6 .. fn3(v3, "SHITARO-" .. arg3 .. "-REQ-v1\0" .. arg4 .. "\0" .. v5 .. "\0" .. v6))
+
+			local ok, result = pcall(request2, {
+				Url = arg2 .. fn9(arg4),
+				Method = "GET",
+				Headers = { ["X-Shitaro-Token"] = v7, Accept = "*/*", ["Cache-Control"] = "no-cache" },
+			})
+
+			if not ok or type(result) ~= "table" or result.StatusCode ~= 200 then
+				return nil
+			end
+			local body = result.Body
+			if type(body) ~= "string" or #body == 0 then
+				return nil
+			end
+			local headers = result.Headers or {}
+			local xShitaroSig = headers["X-Shitaro-Sig"] or headers["x-shitaro-sig"] or ""
+			if xShitaroSig == "" then
+				return nil
+			end
+
+			if fn5(xShitaroSig) ~= fn3(v3, "SHITARO-" .. arg3 .. "-RESP-v1\0" .. arg4 .. "\0" .. v5 .. "\0" .. fn8(#body) .. body) then
+				return nil
+			end
+			return body
+		end)("https://shitaro.lol/api/library/", "LIB", arg))
+	end
+
+	local lua = fn("uicounter.lua")
+	if type(lua) ~= "string" or #lua == 0 then
+		warn("[rig] failed to fetch uicounter.lua")
+		return
+	end
+	local v3 = assert
+	local v4 = table.pack(loadstring(lua, "=shitaro.ui"))
+	v = v3(table.unpack(v4, 1, v4.n))()
+	local lua2 = fn("espmain.lua")
+	if type(lua2) ~= "string" or #lua2 == 0 then
+		warn("[rig] failed to fetch espmain.lua")
+		return
+	end
+	local v5 = assert
+	local v6 = table.pack(loadstring(lua2, "=esp"))
+	v2 = v5(table.unpack(v6, 1, v6.n))()
+end
+
+local v3
+v3 = v.window({ name = "shitaro.lol", build = "beta", size = Vector2.new(690, 500), side = 152, key = "Z" })
+local tbl
+
+tbl = {
+	rage = v3:tab({ name = "rage", icon = "rage" }),
+	legit = v3:tab({ name = "legit", icon = "legit" }),
+	aa = v3:tab({ name = "anti aim", icon = "antiaim" }),
+	vis = v3:tab({ name = "visuals", icon = "visuals" }),
+	move = v3:tab({ name = "movement", icon = "invalid" }),
+	misc = v3:tab({ name = "misc", icon = "misc" }),
+	cfg = v3:tab({ name = "config", icon = "config" }),
+}
+
+local v4
+v4 = v3:watermark({ title = "shitaro.lol" })
+local v5
+v5 = v3:keylist({ title = "keybinds" })
+local flags
+flags = v3.flags
+local tbl2
+tbl2 = { alive = true, info = nil, aim = nil }
+local tbl3
+tbl3 = {}
+local n
+n = 0
+local tbl4, tbl5, tbl6, fn, fn2, fn3, fn4, fn5, fn6, fn7
+local fn8, fn9
+
+do
+	local tbl7 = { HeadHB = true, FakeHead = true, Head = true }
+
+	local tbl8 = {
+		head = { "HeadHB", "FakeHead", "Head" },
+		torso = { "UpperTorso", "LowerTorso" },
+		arms = {
+			"LeftUpperArm",
+			"RightUpperArm",
+			"LeftLowerArm",
+			"RightLowerArm",
+			"LeftHand",
+			"RightHand",
+		},
+		legs = {
+			"LeftUpperLeg",
+			"RightUpperLeg",
+			"LeftLowerLeg",
+			"RightLowerLeg",
+			"LeftFoot",
+			"RightFoot",
+		},
+	}
+
+	local tbl9 = { "head", "torso", "arms", "legs" }
+	local tbl10 = {}
+
+	for k, v6 in pairs(tbl8) do
+		for _, v7 in ipairs(v6) do
+			tbl10[v7] = k
+		end
+	end
+
+	local tbl11 = {
+		HeadHB = 4,
+		FakeHead = 4,
+		Head = 4,
+		UpperTorso = 1,
+		LowerTorso = 1.25,
+		LeftUpperArm = 1,
+		RightUpperArm = 1,
+		LeftLowerArm = 1,
+		RightLowerArm = 1,
+		LeftHand = 1,
+		RightHand = 1,
+		LeftUpperLeg = 0.75,
+		RightUpperLeg = 0.75,
+		LeftLowerLeg = 0.75,
+		RightLowerLeg = 0.75,
+		LeftFoot = 0.75,
+		RightFoot = 0.75,
+	}
+
+	local tbl12 = {
+		UpperTorso = true,
+		LowerTorso = true,
+		LeftUpperArm = true,
+		RightUpperArm = true,
+		LeftLowerArm = true,
+		RightLowerArm = true,
+		LeftHand = true,
+		RightHand = true,
+	}
+
+	tbl4 = { [Enum.Material.DiamondPlate] = true }
+
+	tbl5 = {
+		[Enum.Material.CorrodedMetal] = true,
+		[Enum.Material.Metal] = true,
+		[Enum.Material.Concrete] = true,
+		[Enum.Material.Brick] = true,
+	}
+
+	tbl6 = { [Enum.Material.Wood] = true, [Enum.Material.WoodPlanks] = true }
+
+	fn = function()
+		local gametype = ReplicatedStorage:FindFirstChild("gametype")
+		return gametype and gametype.Value or ""
+	end
+
+	fn2 = function()
+		local status = localPlayer:FindFirstChild("Status")
+		status = status and status:FindFirstChild("Team")
+		return status and status.Value or nil
+	end
+
+	fn3 = function(arg)
+		if arg == localPlayer then
+			return false
+		end
+		local status = arg:FindFirstChild("Status")
+		if not status then
+			return false
+		end
+		local team = status:FindFirstChild("Team")
+		if not team or team.Value == "Spectator" then
+			return false
+		end
+		local alive = status:FindFirstChild("Alive")
+		if not alive or not alive.Value then
+			return false
+		end
+		local v6 = fn()
+		if v6 == "competitive" or v6 == "deathmatch" then
+			return true
+		end
+		return team.Value ~= fn2()
+	end
+
+	local v6 = nil
+	local n2 = -1
+
+	local function fn10()
+		if n2 == n and v6 then
+			return v6
+		end
+		local tbl13 = { Workspace.Debris, localPlayer.Character, Workspace.CurrentCamera }
+		local rayIgnore = Workspace:FindFirstChild("Ray_Ignore")
+
+		if rayIgnore then
+			table.insert(tbl13, rayIgnore)
+		end
+
+		local map = Workspace:FindFirstChild("Map")
+
+		if map then
+			local clips = map:FindFirstChild("Clips")
+			local spawnPoints = map:FindFirstChild("SpawnPoints")
+
+			if clips then
+				table.insert(tbl13, clips)
+			end
+
+			if spawnPoints then
+				table.insert(tbl13, spawnPoints)
+			end
+		end
+
+		local v7 = fn()
+		local v8 = fn2()
+
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player ~= localPlayer then
+				local character = player.Character
+
+				if not (not character or not character:FindFirstChild("UpperTorso")) then
+					local status = player:FindFirstChild("Status")
+					status = status and status:FindFirstChild("Team")
+
+					if v7 == "competitive" or v7 == "deathmatch" or status and status.Value ~= v8 then
+						local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+						local gun = character:FindFirstChild("Gun")
+						local head = character:FindFirstChild("Head")
+						local backC4 = character:FindFirstChild("BackC4")
+
+						if humanoidRootPart then
+							table.insert(tbl13, humanoidRootPart)
+						end
+
+						if gun then
+							table.insert(tbl13, gun)
+						end
+
+						if head then
+							table.insert(tbl13, head)
+						end
+
+						if backC4 then
+							table.insert(tbl13, backC4)
+						end
+
+						for i = 1, 15 do
+							local v9 = character:FindFirstChild("Hat" .. i)
+
+							if v9 then
+								table.insert(tbl13, v9)
+							end
+						end
+					else
+						table.insert(tbl13, character)
+					end
+				end
+			end
+		end
+
+		v6 = tbl13
+		n2 = n
+		return tbl13
+	end
+
+	fn4 = function()
+		local character = localPlayer.Character
+		if not character then
+			return nil
+		end
+		local equippedTool = character:FindFirstChild("EquippedTool")
+		if not equippedTool or equippedTool.Value == "" then
+			return nil
+		end
+		return ReplicatedStorage.Weapons:FindFirstChild(equippedTool.Value)
+	end
+
+	local tbl13 = { AWP = true, Scout = true, G3SG1 = true, SCAR20 = true, AWP_old = true }
+
+	local tbl14 = {
+		MP9 = true,
+		MAC10 = true,
+		MP7 = true,
+		UMP = true,
+		P90 = true,
+		Bizon = true,
+		["MP7-SD"] = true,
+		P90abab = true,
+	}
+
+	local tbl15 = { Nova = true, XM = true, MAG7 = true, SawedOff = true, Negev = true, M249 = true }
+
+	fn5 = function(arg)
+		if not arg then
+			return nil
+		end
+
+		if arg:FindFirstChild("Melee") then
+			return "melee"
+		end
+
+		if arg:FindFirstChild("Grenade") then
+			return "grenade"
+		end
+
+		if arg:FindFirstChild("Equipment2") then
+			return "equipment"
+		end
+
+		if arg:FindFirstChild("Secondary") then
+			return "pistol"
+		end
+
+		if arg:FindFirstChild("Primary") then
+			if tbl13[arg.Name] then
+				return "sniper"
+			end
+
+			if tbl14[arg.Name] then
+				return "smg"
+			end
+
+			if tbl15[arg.Name] then
+				return "heavy"
+			end
+			return "rifle"
+		end
+
+		return nil
+	end
+
+	fn6 = function(arg)
+		if not arg then
+			return false
+		end
+		local v7 = fn5(arg)
+		if not v7 then
+			return false
+		end
+
+		if v7 == "melee" or v7 == "grenade" or v7 == "equipment" then
+			return false
+		end
+		return true
+	end
+
+	fn7 = function(arg, arg2, arg3)
+		if not arg then
+			return arg3
+		end
+		local v7 = arg:FindFirstChild(arg2)
+		return v7 and v7.Value or arg3
+	end
+
+	local raycastParams = RaycastParams.new()
+	raycastParams.FilterType = Enum.RaycastFilterType.Include
+	raycastParams.IgnoreWater = true
+	local raycastParams2 = RaycastParams.new()
+	raycastParams2.FilterType = Enum.RaycastFilterType.Exclude
+	raycastParams2.IgnoreWater = true
+
+	local function fn11(arg)
+		if not arg.Parent then
+			return false
+		end
+
+		if arg.Parent.ClassName == "Accessory" or arg.Parent.ClassName == "Hat" then
+			return false
+		end
+
+		if arg.Parent.Name == "Hitboxes" then
+			return false
+		end
+
+		if arg.Name == "HumanoidRootPart" or arg.Name == "Head" then
+			return false
+		end
+
+		if arg.Name == "Gun" or arg.Name == "BackC4" then
+			return false
+		end
+
+		if arg.Transparency >= 1 and arg.Name ~= "HeadHB" then
+			return false
+		end
+		return true
+	end
+
+	local function fn12(arg, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
+		local n3 = arg2 - arg
+		local magnitude = n3.Magnitude
+		if magnitude < 0.05 then
+			return nil
+		end
+		local n4 = arg5 * 0.01
+		local n5 = Workspace.CurrentCamera.CFrame.LookVector * arg6 * 0.0625
+		local n6 = n3 / magnitude * magnitude
+		local v7 = fn10()
+		local v8 = table.create(#v7 + 16)
+
+		for i, v9 in ipairs(v7) do
+			v8[i] = v9
+		end
+
+		arg7 = arg7 and {} or nil
+		local n7 = tonumber(arg8 and arg8.mi) or 0
+
+		if n7 < 1 then
+			n7 = tonumber(flags["rage.mi"]) or 14
+		end
+
+		if n7 < 1 then
+			n7 = 14
+		end
+
+		local n8 = math.floor(n7)
+		local num = tonumber(arg8 and arg8.mw)
+
+		if not num or num < 0 then
+			num = tonumber(flags["rage.mw"])
+		end
+
+		if not num or num < 0 then
+			num = 4
+		end
+
+		local n9 = math.floor(num)
+		local n10 = 1
+		local n11 = 0
+		local n12 = 0
+
+		for i = 1, n8 do
+			raycastParams2.FilterDescendantsInstances = v8
+			local hit = Workspace:Raycast(arg, n6, raycastParams2)
+			if not hit then
+				return nil
+			end
+			local instance = hit.Instance
+			local position = hit.Position
+			local normal = hit.Normal
+
+			if instance:IsDescendantOf(arg3) and fn11(instance) then
+				return {
+					part = instance,
+					damageMod = n4 > 0 and math.clamp(n10, 0, 1) or 1,
+					dist = (position - arg).Magnitude,
+					walls = n11,
+					hitPos = position,
+					normal = normal,
+					wallsLog = arg7,
+				}
+			end
+
+			local n13
+
+			if tbl4[instance.Material] then
+				n13 = 3
+			else
+				n13 = 1
+
+				if tbl5[instance.Material] then
+					n13 = 2
+				end
+			end
+
+			if instance.Name == "Grate" or tbl6[instance.Material] or instance.Parent and instance.Parent:FindFirstChild("Humanoid") then
+				n13 = 0.1
+			end
+
+			local rayIgnore = Workspace:FindFirstChild("Ray_Ignore")
+			local debris = Workspace:FindFirstChild("Debris")
+
+			if instance.Transparency == 1 or instance.CanCollide == false or instance.Name == "Glass" or instance.Name == "Cardboard" or rayIgnore and instance:IsDescendantOf(rayIgnore) or debris and instance:IsDescendantOf(debris) or instance.Parent and instance.Parent.Name == "Hitboxes" then
+				n13 = 0
+			end
+
+			if instance.Name == "nowallbang" then
+				n13 = 100
+			end
+
+			local partModifier = instance:FindFirstChild("PartModifier")
+
+			if partModifier then
+				n13 = tonumber(partModifier.Value) or n13
+			end
+
+			local n14 = position + n5
+			local n15 = n5 * -2
+			raycastParams.FilterDescendantsInstances = { instance }
+			local hit2 = Workspace:Raycast(n14, n15, raycastParams)
+			local magnitude2 = ((hit2 and hit2.Position or n14 + n15) - position).Magnitude
+			n12 = math.min(n4, n12 + magnitude2 * n13)
+
+			if arg7 then
+				table.insert(arg7, {
+					name = instance.Name,
+					parent = instance.Parent and instance.Parent.Name,
+					material = tostring(instance.Material),
+					cost = n13,
+					thickness = magnitude2,
+					accum = n12,
+					budget = n4,
+					pos = tostring(position),
+				})
+			end
+
+			if n13 > 0 then
+				n11 += 1
+			end
+
+			n10 = 1 - (n4 > 0 and n12 / n4 or 0)
+			local parent = instance.Parent
+
+			if parent and parent.Name == "Hitboxes" or parent and parent.Parent and parent.Parent:FindFirstChild("Humanoid2") or parent and parent:FindFirstChild("Humanoid2") or parent and parent:FindFirstChild("Humanoid") and parent:IsA("Model") and (instance.Transparency < 1 or instance.Name == "HeadHB") then
+				table.insert(v8, parent)
+			else
+				table.insert(v8, instance)
+			end
+
+			if n4 > 0 and n12 >= n4 then
+				return nil
+			end
+
+			if n11 >= n9 then
+				return nil
+			end
+
+			if n10 <= 0 then
+				return nil
+			end
+		end
+
+		return nil
+	end
+
+	local function fn13(arg, arg2, arg3, arg4)
+		local dmg = fn7(arg3, "DMG", 0)
+		if dmg == 0 then
+			return 0
+		end
+		local n3 = fn7(arg3, "RangeModifier", 100) / 100
+		local n4 = fn7(arg3, "ArmorPenetration", 100) / 100
+		local n5 = dmg * (tbl11[arg.part.Name] or 1) * arg.damageMod * n3 ^ (arg.dist / 500)
+		local flag = arg2:FindFirstChild("Helmet") ~= nil
+		local flag2 = (arg2:FindFirstChild("Kevlar") and arg2.Kevlar.Value or 0) > 0
+		local n6 = math.min(1, n4 + (1 - n4) * (1 - (arg4 and arg4.aps or flags["rage.aps"] or 100) / 100))
+
+		if tbl7[arg.part.Name] then
+			if flag then
+				n5 *= n6
+			end
+		elseif flag2 and tbl12[arg.part.Name] then
+			n5 *= n6
+		end
+
+		return n5
+	end
+
+	local function fn14(arg, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
+		local n3 = math.floor(arg8 and arg8.hcr or flags["rage.hcr"] or 0)
+		if n3 <= 0 then
+			return 100
+		end
+		local position = arg2.Position
+		local n4 = arg2.Size * 0.5
+		local n5 = 0
+
+		for i = 1, n3 do
+			local x = n4.X
+			local y = n4.Y
+			local z = n4.Z
+			local v7 = fn12(arg, position + Vector3.new((math.random() - 0.5) * x * 0.9, (math.random() - 0.5) * y * 0.9, (math.random() - 0.5) * z * 0.9), arg3, arg4, arg5, arg6, false, arg8)
+
+			if v7 then
+				if arg7 then
+					if tbl7[v7.part.Name] then
+						n5 += 1
+					end
+				else
+					n5 += 1
+				end
+			end
+		end
+
+		return n5 / n3 * 100
+	end
+
+	local function fn15(arg, arg2, arg3, arg4)
+		local character = arg.Character
+		if not character then
+			return nil
+		end
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not humanoid or humanoid.Health <= 0 then
+			return nil
+		end
+		local health = humanoid.Health
+		local currentCamera = Workspace.CurrentCamera
+		local position = currentCamera.CFrame.Position
+		local rageFov = flags["rage.fov"] or 360
+
+		if rageFov < 360 then
+			local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+			if not humanoidRootPart then
+				return nil
+			end
+			local n3 = humanoidRootPart.Position - position
+
+			if n3.Magnitude > 0.01 then
+				if currentCamera.CFrame.LookVector:Dot(n3.Unit) < math.cos(math.rad(rageFov * 0.5)) then
+					return nil
+				end
+			end
+		end
+
+		local ragePrefer = flags["rage.prefer"] or "head"
+		local rageHb = flags["rage.hb"]
+
+		if type(rageHb) ~= "table" then
+			rageHb = { "head", "torso" }
+		end
+
+		local tbl16 = {}
+
+		for _, v7 in ipairs(rageHb) do
+			tbl16[v7] = true
+		end
+
+		local tbl17 = {}
+
+		if tbl16[ragePrefer] then
+			table.insert(tbl17, ragePrefer)
+		end
+
+		for _, v7 in ipairs(tbl9) do
+			if v7 ~= ragePrefer and tbl16[v7] then
+				table.insert(tbl17, v7)
+			end
+		end
+
+		local tbl18 = {}
+
+		for _, v7 in ipairs(tbl17) do
+			for _, v8 in ipairs(tbl8[v7]) do
+				local v9 = character:FindFirstChild(v8)
+
+				if v9 then
+					table.insert(tbl18, { pos = v9.Position, group = v7 })
+				end
+			end
+		end
+
+		local flag = flags["rage.rk"] ~= false
+		local rageDmg = flags["rage.dmg"] or 0
+		local rageWdmg = flags["rage.wdmg"] or 0
+		local rageHco = flags["rage.hco"]
+		local rageHc = flags["rage.hc"] or 0
+		local n3 = math.floor(flags["rage.hcr"] or 0)
+		local rageSm = flags["rage.sm"] or 0
+		local tbl19 = nil
+
+		for _, v7 in ipairs(tbl18) do
+			local v8 = fn12(position, v7.pos, character, arg2, arg3, arg4)
+
+			if v8 then
+				local v9 = fn13(v8, arg, arg2)
+
+				if (not flag or v9 >= health + rageSm) and v9 >= (v8.walls > 0 and rageWdmg or rageDmg) or rageHco then
+					local flag2 = rageHc > 0 and n3 > 0
+					local n4 = 100
+
+					if flag2 then
+						n4 = fn14(position, v8.part, character, arg2, arg3, arg4, tbl7[v8.part.Name] == true)
+						if n4 < rageHc then
+							continue
+						end
+					end
+
+					if not tbl19 or v9 > tbl19.dmg then
+						tbl19 = {
+							aim = v8.part.Position,
+							part = v8.part,
+							dmg = v9,
+							mod = v8.damageMod,
+							dist = v8.dist,
+							walls = v8.walls,
+							hitPos = v8.hitPos,
+							normal = v8.normal,
+							hitchance = n4,
+						}
+
+						if tbl10[v8.part.Name] == ragePrefer and v9 >= health + rageSm then
+							return tbl19
+						end
+						continue
+					end
+				end
+			end
+		end
+
+		return tbl19
+	end
+
+	fn8 = function()
+		local currentCamera = Workspace.CurrentCamera
+		local n3 = currentCamera.ViewportSize / 2
+		local v7 = fn4()
+		if not v7 then
+			return nil
+		end
+
+		if not fn6(v7) then
+			return nil
+		end
+		local penetration = fn7(v7, "Penetration", 0)
+		local range = fn7(v7, "Range", 512)
+		local flag = (flags["rage.fov"] or 360) >= 360
+		local position = currentCamera.CFrame.Position
+		local v8 = table.create(10)
+
+		for _, player in ipairs(Players:GetPlayers()) do
+			if fn3(player) then
+				local character = player.Character
+
+				if character then
+					local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+					if humanoidRootPart then
+						local v9, v10 = currentCamera:WorldToViewportPoint(humanoidRootPart.Position)
+
+						if not (not v10 and not flag) then
+							local magnitude
+
+							if v10 then
+								magnitude = (Vector2.new(v9.X, v9.Y) - n3).Magnitude
+							else
+								magnitude = (humanoidRootPart.Position - position).Magnitude * 10
+							end
+
+							table.insert(v8, { p = player, s = magnitude })
+						end
+					end
+				end
+			end
+		end
+
+		table.sort(v8, function(arg, arg2)
+			return arg.s < arg2.s
+		end)
+
+		local huge = math.huge
+		local tbl16 = nil
+
+		for _, v9 in ipairs(v8) do
+			local v10 = fn15(v9.p, v7, penetration, range)
+
+			if v10 then
+				local v11, v12 = currentCamera:WorldToViewportPoint(v10.aim)
+				local magnitude
+
+				if v12 then
+					magnitude = (Vector2.new(v11.X, v11.Y) - n3).Magnitude
+				else
+					magnitude = (v10.aim - position).Magnitude * 10
+				end
+
+				if magnitude < huge then
+					tbl16 = {
+						aim = v10.aim,
+						part = v10.part,
+						player = v9.p,
+						damageMod = v10.mod,
+						dmg = v10.dmg,
+						walls = v10.walls or 0,
+						hitPos = v10.hitPos,
+						normal = v10.normal,
+						hitchance = v10.hitchance,
+						fgun = v7,
+					}
+
+					huge = magnitude
+				end
+			end
+		end
+
+		return tbl16
+	end
+
+	fn9 = function(arg, arg2, arg3, arg4)
+		local character = arg.Character
+		if not character then
+			return nil
+		end
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not humanoid or humanoid.Health <= 0 then
+			return nil
+		end
+		local position = Workspace.CurrentCamera.CFrame.Position
+		local legitPrefer = flags["legit.prefer"] or "head"
+		local legitHb = flags["legit.hb"]
+
+		if type(legitHb) ~= "table" then
+			legitHb = { "head" }
+		end
+
+		local tbl16 = {}
+
+		for _, v7 in ipairs(legitHb) do
+			tbl16[v7] = true
+		end
+
+		local tbl17 = {}
+
+		if tbl16[legitPrefer] then
+			table.insert(tbl17, legitPrefer)
+		end
+
+		for _, v7 in ipairs(tbl9) do
+			if v7 ~= legitPrefer and tbl16[v7] then
+				table.insert(tbl17, v7)
+			end
+		end
+
+		local tbl18 = {}
+
+		for _, v7 in ipairs(tbl17) do
+			for _, v8 in ipairs(tbl8[v7]) do
+				local v9 = character:FindFirstChild(v8)
+
+				if v9 then
+					table.insert(tbl18, { pos = v9.Position, group = v7 })
+				end
+			end
+		end
+
+		local legitDmg = flags["legit.dmg"] or 0
+		local legitWdmg = flags["legit.wdmg"] or 0
+		local legitHc = flags["legit.hc"] or 0
+		local n3 = math.floor(flags["legit.hcr"] or 0)
+		local tbl19 = { mi = flags["legit.mi"], mw = flags["legit.mw"], hcr = n3, aps = flags["legit.aps"] }
+		local tbl20 = nil
+
+		for _, v7 in ipairs(tbl18) do
+			local v8 = fn12(position, v7.pos, character, arg2, arg3, arg4, false, tbl19)
+
+			if v8 then
+				local v9 = fn13(v8, arg, arg2, tbl19)
+				if not ((v8.walls > 0 and legitWdmg or legitDmg) <= v9) then
+					continue
+				end
+				local flag = legitHc > 0 and n3 > 0
+				local n4 = 100
+
+				if flag then
+					n4 = fn14(position, v8.part, character, arg2, arg3, arg4, tbl7[v8.part.Name] == true, tbl19)
+					if n4 < legitHc then
+						continue
+					end
+				end
+
+				if not tbl20 or v9 > tbl20.dmg then
+					tbl20 = {
+						aim = v8.part.Position,
+						part = v8.part,
+						dmg = v9,
+						mod = v8.damageMod,
+						dist = v8.dist,
+						walls = v8.walls,
+						hitPos = v8.hitPos,
+						normal = v8.normal,
+						hitchance = n4,
+					}
+
+					if tbl10[v8.part.Name] ~= legitPrefer then
+						continue
+					end
+					return tbl20
+				end
+			end
+		end
+
+		return tbl20
+	end
+end
+
+local v6, autoRotate, fn10, fn11, fn12, color, color2, fn13, fn14, tbl7
+local tbl8, fn15, colorCorrectionEffect, bloomEffect, fn16
+
+do
+	local function fn17()
+		if not flags["legit.on"] then
+			return nil
+		end
+		local currentCamera = Workspace.CurrentCamera
+		if not currentCamera then
+			return nil
+		end
+		local v7 = fn4()
+		if not v7 or not fn6(v7) then
+			return nil
+		end
+		local penetration = fn7(v7, "Penetration", 0)
+		local range = fn7(v7, "Range", 512)
+		local legitFov = flags["legit.fov"] or 6
+		local n2 = currentCamera.ViewportSize / 2
+		local n3
+
+		if legitFov > 0 and legitFov < 360 then
+			local y = currentCamera.ViewportSize.Y
+			n3 = math.tan(math.rad(legitFov * 0.5)) * y * 0.5 / math.tan(math.rad(currentCamera.FieldOfView * 0.5))
+		else
+			n3 = math.huge
+		end
+
+		local v8 = table.create(10)
+
+		for _, player in ipairs(Players:GetPlayers()) do
+			if fn3(player) then
+				local character = player.Character
+
+				if character then
+					local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+					if humanoidRootPart then
+						local v9, v10 = currentCamera:WorldToViewportPoint(humanoidRootPart.Position)
+
+						if v10 then
+							local magnitude = (Vector2.new(v9.X, v9.Y) - n2).Magnitude
+
+							if not (magnitude > n3) then
+								table.insert(v8, { p = player, s = magnitude })
+							end
+						end
+					end
+				end
+			end
+		end
+
+		table.sort(v8, function(arg, arg2)
+			return arg.s < arg2.s
+		end)
+
+		local huge = math.huge
+		local tbl9 = nil
+
+		for _, v9 in ipairs(v8) do
+			local v10 = fn9(v9.p, v7, penetration, range)
+
+			if v10 then
+				local v11 = currentCamera:WorldToViewportPoint(v10.aim)
+				local magnitude = (Vector2.new(v11.X, v11.Y) - n2).Magnitude
+
+				if magnitude < huge then
+					tbl9 = {
+						aim = v10.aim,
+						part = v10.part,
+						player = v9.p,
+						damageMod = v10.mod,
+						dmg = v10.dmg,
+						walls = v10.walls or 0,
+						hitPos = v10.hitPos,
+						normal = v10.normal,
+						hitchance = v10.hitchance,
+						fgun = v7,
+					}
+
+					huge = magnitude
+				end
+			end
+		end
+
+		return tbl9
+	end
+
+	local function fn18()
+		for _, v7 in ipairs(getgc(true)) do
+			if type(v7) ~= "function" then
+				continue
+			end
+			local ok, result = pcall(debug.getupvalues, v7)
+			if not ok then
+				continue
+			end
+
+			for _, v8 in pairs(result) do
+				if type(v8) == "table" and rawget(v8, "DISABLED") ~= nil and rawget(v8, "Held") ~= nil and rawget(v8, "crouched") ~= nil and rawget(v8, "ammocount") ~= nil and rawget(v8, "reloading") ~= nil then
+					return v8
+				end
+			end
+		end
+
+		return nil
+	end
+
+	v6 = fn18()
+	local n2 = 0
+
+	local function fn19()
+		if v6 then
+			return v6
+		end
+		local now = tick()
+		if now - n2 < 1 then
+			return nil
+		end
+		n2 = now
+		v6 = fn18()
+		return v6
+	end
+
+	local function fn20()
+		local character = localPlayer.Character
+		if not character then
+			return false
+		end
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not humanoid or humanoid.Health <= 0 then
+			return false
+		end
+		local status = Workspace:FindFirstChild("Status")
+
+		if status then
+			local preparation = status:FindFirstChild("Preparation")
+			if preparation and preparation.Value then
+				return false
+			end
+		end
+
+		if v6 and v6.reloading then
+			return false
+		end
+		return true
+	end
+
+	local function fn21()
+		return UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+	end
+
+	local function fn22()
+		local flag = flags["misc.tp"] == true
+		local thirdPerson = Workspace:FindFirstChild("ThirdPerson")
+		if not thirdPerson then
+			return
+		end
+		local alive = localPlayer:FindFirstChild("Status") and localPlayer.Status:FindFirstChild("Alive")
+		alive = alive and alive.Value == true
+		local miscTpd = flags["misc.tpd"] or 10
+
+		if flag then
+			if thirdPerson.Value ~= true then
+				pcall(function()
+					thirdPerson.Value = true
+				end)
+			end
+
+			if alive then
+				if localPlayer.CameraMinZoomDistance ~= miscTpd then
+					pcall(function()
+						localPlayer.CameraMinZoomDistance = miscTpd
+					end)
+				end
+
+				if localPlayer.CameraMaxZoomDistance ~= miscTpd then
+					pcall(function()
+						localPlayer.CameraMaxZoomDistance = miscTpd
+					end)
+				end
+			else
+				if localPlayer.CameraMinZoomDistance ~= 10 then
+					pcall(function()
+						localPlayer.CameraMinZoomDistance = 10
+					end)
+				end
+
+				if localPlayer.CameraMaxZoomDistance ~= 10 then
+					pcall(function()
+						localPlayer.CameraMaxZoomDistance = 10
+					end)
+				end
+			end
+		else
+			if thirdPerson.Value ~= false then
+				pcall(function()
+					thirdPerson.Value = false
+				end)
+			end
+
+			if alive then
+				if localPlayer.CameraMinZoomDistance ~= 0.5 then
+					pcall(function()
+						localPlayer.CameraMinZoomDistance = 0.5
+					end)
+				end
+
+				if localPlayer.CameraMaxZoomDistance ~= 0.5 then
+					pcall(function()
+						localPlayer.CameraMaxZoomDistance = 0.5
+					end)
+				end
+			else
+				if localPlayer.CameraMinZoomDistance ~= 10 then
+					pcall(function()
+						localPlayer.CameraMinZoomDistance = 10
+					end)
+				end
+
+				if localPlayer.CameraMaxZoomDistance ~= 10 then
+					pcall(function()
+						localPlayer.CameraMaxZoomDistance = 10
+					end)
+				end
+			end
+		end
+	end
+
+	local n3 = 0
+	autoRotate = nil
+	local now = tick()
+
+	fn10 = function()
+		return nil
+	end
+
+	local function fn23()
+		if not flags["aa.on"] then
+			return nil
+		end
+		local aaMode = flags["aa.mode"] or "back"
+		local character = localPlayer.Character
+		character = character and character:FindFirstChildOfClass("Humanoid")
+
+		if character then
+			local freefall = Enum.HumanoidStateType.Freefall
+			local flag = character:GetState() == freefall
+
+			if flag then
+				character = flag
+			else
+				local jumping = Enum.HumanoidStateType.Jumping
+				character = character:GetState() == jumping
+			end
+		end
+
+		character = character and flags["aa.airSpin"] == true
+		local flag = aaMode == "spin"
+		local now2 = tick()
+		local n4 = now2 - now
+		now = now2
+
+		if character or flag then
+			character = character and (flags["aa.airSpeed"] or 40)
+			local aaSpeed
+
+			if character then
+				aaSpeed = character
+			else
+				aaSpeed = flags["aa.speed"] or 25
+			end
+
+			n3 = (n3 + aaSpeed * n4 * 6) % 360
+			return n3
+		end
+
+		return 180
+	end
+
+	local function fn24(arg)
+		local huge = math.huge
+		local position = nil
+
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player ~= localPlayer and fn3(player) then
+				local character = player.Character
+				character = character and character:FindFirstChild("HumanoidRootPart")
+
+				if character then
+					local magnitude = (character.Position - arg).Magnitude
+
+					if magnitude < huge then
+						position = character.Position
+						huge = magnitude
+					end
+				end
+			end
+		end
+
+		if not position then
+			return nil
+		end
+		local n4 = position - arg
+		local vector = Vector3.new(n4.X, 0, n4.Z)
+		if vector.Magnitude < 0.001 then
+			return nil
+		end
+		return vector.Unit
+	end
+
+	local function fn25()
+		local character = localPlayer.Character
+		if not character then
+			autoRotate = nil
+			return
+		end
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+		if not humanoid or not humanoidRootPart then
+			return
+		end
+
+		if not flags["aa.on"] then
+			if autoRotate ~= nil then
+				pcall(function()
+					humanoid.AutoRotate = autoRotate
+				end)
+
+				autoRotate = nil
+			end
+
+			return
+		end
+
+		if autoRotate == nil then
+			autoRotate = humanoid.AutoRotate
+		end
+
+		if humanoid.AutoRotate ~= false then
+			pcall(function()
+				humanoid.AutoRotate = false
+			end)
+		end
+
+		local currentCamera = Workspace.CurrentCamera
+		if not currentCamera then
+			return
+		end
+		local v7 = fn23()
+		if not v7 then
+			return
+		end
+		local unit = nil
+
+		if flags["aa.target"] == "on target" then
+			unit = fn24(humanoidRootPart.Position)
+			unit = unit or nil
+		end
+
+		if not unit then
+			local lookVector = currentCamera.CFrame.LookVector
+			local vector = Vector3.new(lookVector.X, 0, lookVector.Z)
+			if vector.Magnitude < 0.001 then
+				return
+			end
+			unit = vector.Unit
+		end
+
+		local n4 = humanoidRootPart.Position + unit
+
+		pcall(function()
+			local assemblyLinearVelocity = humanoidRootPart.AssemblyLinearVelocity
+			local assemblyAngularVelocity = humanoidRootPart.AssemblyAngularVelocity
+			local cframe = CFrame.Angles
+			humanoidRootPart.CFrame = CFrame.new(humanoidRootPart.Position, n4) * cframe(0, math.rad(v7), 0)
+			humanoidRootPart.AssemblyLinearVelocity = assemblyLinearVelocity
+			humanoidRootPart.AssemblyAngularVelocity = assemblyAngularVelocity
+		end)
+	end
+
+	fn11 = function(arg)
+		return Vector3.new(((arg.X - 156325) * 13 + 17854) * 16, (arg.Y + 64000) * 7 - 142657, (arg.Z * 9 - 47000) * 6)
+	end
+
+	local n4 = 0
+	fn12 = nil
+
+	local function fn26(arg, arg2, arg3, arg4)
+		local range = fn7(arg2, "Range", 8192)
+		local events = ReplicatedStorage:FindFirstChild("Events")
+		events = events and events:FindFirstChild("HitParl")
+		if not events then
+			return
+		end
+		local position = Workspace.CurrentCamera.CFrame.Position
+		local character = localPlayer.Character
+		character = character and character:FindFirstChildOfClass("Humanoid")
+
+		if character then
+			local freefall = Enum.HumanoidStateType.Freefall
+			character = character:GetState() == freefall
+		end
+
+		character = character or false
+		events:FireServer(arg.part, fn11(arg4), arg2.Name, range, arg3, nil, arg.damageMod or 1, false, arg.walls or 0, position, Workspace:GetServerTimeNow(), arg.normal or Vector3.zero, false, false, false, character, true, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
+
+		if flags["vis.tracer"] then
+			local v7 = getgenv
+			local defer = task.defer
+			local v8 = pcall
+
+			loadstring([[local _gg,_muz,_hp,_cp,_td,_pc=...
+_td(function()
+    local rig=_gg().rig
+    if rig and rig.spawnTracer then
+        local orig=_muz()or _cp
+        _pc(rig.spawnTracer,orig,_hp)
+    end
+end)]])(v7, fn12, arg4, position, defer, v8)
+		end
+	end
+
+	local function fn27(arg)
+		if not arg or not arg.part or not arg.part.Parent then
+			return
+		end
+		local character = localPlayer.Character
+		if not character then
+			return
+		end
+		local gun = character:FindFirstChild("Gun")
+		if not gun then
+			return
+		end
+		local fgun = arg.fgun
+		if not fgun then
+			return
+		end
+		local now2 = tick()
+		local fireRate = fn7(fgun, "FireRate", 0.083)
+		local n5
+
+		if flags["rage.rapid"] then
+			n5 = fireRate * math.clamp((flags["rage.rapidMult"] or 60) / 100, 0.01, 1)
+		else
+			n5 = fireRate
+		end
+
+		if now2 - n4 < n5 then
+			return
+		end
+		n4 = now2
+		local hitPos = arg.hitPos or arg.part.Position
+
+		if flags["rage.rapid"] then
+			local events = ReplicatedStorage:FindFirstChild("Events")
+			local replicateShot = events and events:FindFirstChild("ReplicateShot")
+
+			if replicateShot then
+				pcall(function()
+					replicateShot:FireServer()
+				end)
+			end
+
+			fn26(arg, fgun, gun, hitPos)
+		else
+			if not firebullet then
+				firebullet = findFireBullet()
+			end
+
+			if firebullet then
+				pcall(firebullet)
+			else
+				fn26(arg, fgun, gun, hitPos)
+			end
+		end
+	end
+
+	local n5 = 0
+	local wait = task.wait
+	local v7 = math
+	local v8 = ipairs
+	local v9 = pcall
+
+	local lib = loadstring([[local _r,_tw,_math,_ipairs,_pcall=...
+return function()
+while _r.state.alive do
+    local tick_ms=_math.max(20,_r.f["misc.kaTick"]or 80)
+    _tw(tick_ms/1000)
+    if _r.state.alive and _r.f["misc.ka"]and _r.canshoot()then
+        if not _r.firebullet then _r.firebullet=_r.findFireBullet()end
+        for _,p in _ipairs(_r.plrs:GetPlayers())do
+            if _r.isenemy(p)then
+                local head=_r.pickKAHead(p)
+                if head then
+                    if _r.firebullet then _pcall(_r.firebullet)end
+                    _pcall(_r.killAllShot,head)
+                    _tw()
+                end
+            end
+        end
+    end
+end
+end]])({
+		state = tbl2,
+		f = flags,
+		canshoot = fn20,
+		findFireBullet = function()
+			local now2 = tick()
+			if now2 - n5 < 1 then
+				return nil
+			end
+			n5 = now2
+
+			for _, v10 in ipairs(getgc(false)) do
+				if type(v10) == "function" and islclosure(v10) then
+					local ok, result = pcall(debug.getconstants, v10)
+
+					if ok and result then
+						local flag = false
+						local flag2 = false
+						local flag3 = false
+						local flag4 = false
+
+						for i = 1, #result do
+							local v11 = result[i]
+
+							if v11 == "HitParl" then
+								flag = true
+							elseif v11 == "ReplicateShot" then
+								flag2 = true
+							elseif v11 == "Range" then
+								flag3 = true
+							elseif v11 == "Melee" then
+								flag4 = true
+							end
+						end
+
+						if flag and flag2 and flag3 and flag4 then
+							return v10
+						end
+					end
+				end
+			end
+
+			return nil
+		end,
+		firebullet = nil,
+		plrs = Players,
+		isenemy = fn3,
+		pickKAHead = function(arg)
+			local character = arg.Character
+			if not character then
+				return nil
+			end
+			local humanoid = character:FindFirstChildOfClass("Humanoid") or character:FindFirstChild("Humanoid2")
+			if not humanoid or humanoid.Health <= 0 then
+				return nil
+			end
+			return character:FindFirstChild("HeadHB") or character:FindFirstChild("FakeHead") or character:FindFirstChild("Head")
+		end,
+		killAllShot = function(arg)
+			local character = localPlayer.Character
+			character = character and character:FindFirstChild("Gun")
+			if not arg or not character then
+				return
+			end
+			local events = ReplicatedStorage:FindFirstChild("Events")
+			events = events and events:FindFirstChild("HitParl")
+			if not events then
+				return
+			end
+			local currentCamera = Workspace.CurrentCamera
+			local position = currentCamera and currentCamera.CFrame.Position or arg.Position
+			local n6 = arg.Position - position
+			local unit = n6.Magnitude > 0 and n6.Unit or Vector3.new(0, 1, 0)
+			events:FireServer(arg, fn11(arg.Position), "Banana", 48, character, nil, 1, true, true, position, Workspace:GetServerTimeNow(), unit, true, true, true, true, true, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
+		end,
+	}, wait, v7, v8, v9)
+
+	task.spawn(lib)
+
+	v2.isFr = function(arg)
+		return not fn3(arg)
+	end
+
+	v2.getWep = function(arg)
+		arg = arg and arg.Character
+		if not arg then
+			return ""
+		end
+		local equippedTool = arg:FindFirstChild("EquippedTool")
+		return equippedTool and equippedTool.Value or ""
+	end
+
+	v2.getChar = function(arg)
+		return arg.Character
+	end
+
+	v2.getHp = function(arg)
+		arg = arg and arg.Character
+		if not arg then
+			return 100, 100
+		end
+		local humanoid = arg:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			return humanoid.Health, humanoid.MaxHealth
+		end
+		return 100, 100
+	end
+
+	v2.getArm = function(arg)
+		arg = arg and arg:FindFirstChild("Kevlar")
+		return arg and arg.Value or 0
+	end
+
+	v2.getPing = function(arg)
+		arg = arg and arg:FindFirstChild("Ping")
+		return arg and arg.Value or 0
+	end
+
+	v2.getMoney = function(arg)
+		if not arg then
+			return 0
+		end
+		local cash = arg:FindFirstChild("Cash") or arg:FindFirstChild("Money")
+		if cash then
+			return cash.Value
+		end
+		local leaderstats = arg:FindFirstChild("leaderstats")
+
+		if leaderstats then
+			local cash2 = leaderstats:FindFirstChild("Cash") or leaderstats:FindFirstChild("Money") or leaderstats:FindFirstChild("Credits")
+			if cash2 then
+				return cash2.Value
+			end
+		end
+
+		return 0
+	end
+
+	v2.getTC = function()
+		return Color3.new(1, 1, 1)
+	end
+
+	color = Color3.new(1, 1, 1)
+	color2 = Color3.new()
+	local en = v2.tSet.en
+	en.boxCol = { Color3.new(1, 1, 1), 1 }
+	en.boxOCol = { Color3.new(), 1 }
+	en.boxFCol = { Color3.new(1, 1, 1), 0.3 }
+	local color3 = Color3.new
+	en.boxGrdCol = { Color3.new(1, 1, 1), color3(1, 1, 1) }
+	local color4 = Color3.new
+	en.boxFGrdCol = { Color3.new(1, 1, 1), color4(1, 1, 1) }
+	en.nCol = { Color3.new(1, 1, 1), 1 }
+	en.nOCol = Color3.new()
+	local color5 = Color3.new
+	en.nGrdCol = { Color3.new(1, 1, 1), color5(1, 1, 1) }
+	en.wCol = { Color3.new(1, 1, 1), 1 }
+	en.wOCol = Color3.new()
+	local color6 = Color3.new
+	en.wGrdCol = { Color3.new(1, 1, 1), color6(1, 1, 1) }
+	en.dCol = { Color3.new(1, 1, 1), 1 }
+	en.dOCol = Color3.new()
+	local color7 = Color3.new
+	en.dGrdCol = { Color3.new(1, 1, 1), color7(1, 1, 1) }
+	en.skelCol = { Color3.new(1, 1, 1), 1 }
+	en.offArColInno = { Color3.new(1, 1, 1), 1 }
+	en.offArColMur = { Color3.new(1, 1, 1), 1 }
+	en.offArColShf = { Color3.new(1, 1, 1), 1 }
+	en.hlCol = Color3.new(0.4, 1, 0.4)
+	en.dyCol = Color3.new(1, 0.3, 0.3)
+	v2.Load()
+
+	fn13 = function(arg, arg2, arg3)
+		local v10 = flags[arg]
+		if type(v10) == "table" and typeof(v10.c) == "Color3" then
+			return v10.c, v10.a or arg3
+		end
+
+		if typeof(v10) == "Color3" then
+			return v10, arg3
+		end
+		return arg2, arg3
+	end
+
+	local function fn28()
+		local en2 = v2.tSet.en
+		local en3 = flags["vis.on"] == true
+		en2.en = en3
+
+		if not en3 then
+			en2.box = false
+			en2.name = false
+			en2.dis = false
+			en2.wep = false
+			en2.skel = false
+			en2.offAr = false
+			en2.hb = false
+			en2.ab = false
+			en2.mon = false
+			en2.pn = false
+			return
+		end
+
+		en2.box = flags["vis.box"] == true
+		en2.boxType = flags["vis.boxstyle"] or "Static"
+		en2.boxO = flags["vis.boxout"] ~= false
+		en2.boxF = flags["vis.boxfill"] == true
+		en2.boxGrd = flags["vis.boxgrd"] == true
+		en2.boxFGrd = flags["vis.boxfillgrd"] == true
+		local boxcol, v10 = fn13("vis.boxcol", color, 1)
+		en2.boxCol = { boxcol, v10 }
+		local boxoutcol, v11 = fn13("vis.boxoutcol", color2, 1)
+		en2.boxOCol = { boxoutcol, v11 }
+		local boxfillcol, v12 = fn13("vis.boxfillcol", color, 0.3)
+		en2.boxFCol = { boxfillcol, v12 }
+		local boxGrdCol = {}
+		local boxgrd1 = fn13("vis.boxgrd1", color)
+		local boxgrd2 = fn13("vis.boxgrd2", color)
+		boxGrdCol[1] = boxgrd1
+		boxGrdCol[2] = boxgrd2
+		en2.boxGrdCol = boxGrdCol
+		local boxFGrdCol = {}
+		local boxfillgrd1 = fn13("vis.boxfillgrd1", color)
+		local boxfillgrd2 = fn13("vis.boxfillgrd2", color)
+		boxFGrdCol[1] = boxfillgrd1
+		boxFGrdCol[2] = boxfillgrd2
+		en2.boxFGrdCol = boxFGrdCol
+		en2.name = flags["vis.name"] == true
+		en2.nGrd = flags["vis.namegrd"] == true
+		local namecol, v13 = fn13("vis.namecol", color, 1)
+		en2.nCol = { namecol, v13 }
+		local nGrdCol = {}
+		local namecol2 = fn13("vis.namecol2", color)
+		nGrdCol[1] = namecol
+		nGrdCol[2] = namecol2
+		en2.nGrdCol = nGrdCol
+		en2.hb = flags["vis.hp"] == true
+		en2.hbSide = flags["vis.hpside"] or "left"
+		en2.hbGrd = flags["vis.hpgrd"] == true
+		local hpcol, v14 = fn13("vis.hpcol", Color3.new(0, 1, 0), 1)
+		en2.hbCol = { hpcol, v14 }
+		local hbGrdCol = {}
+		local hpcol2 = fn13("vis.hpcol2", Color3.new(1, 0, 0))
+		hbGrdCol[1] = hpcol
+		hbGrdCol[2] = hpcol2
+		en2.hbGrdCol = hbGrdCol
+		en2.ab = flags["vis.arm"] == true
+		en2.abSide = flags["vis.armside"] or "right"
+		en2.at = false
+		en2.abGrd = flags["vis.armgrd"] == true
+		local armcol, v15 = fn13("vis.armcol", Color3.fromRGB(0, 150, 255), 1)
+		en2.abCol = { armcol, v15 }
+		local abGrdCol = {}
+		local armcol2 = fn13("vis.armcol2", Color3.fromRGB(0, 60, 200))
+		abGrdCol[1] = armcol
+		abGrdCol[2] = armcol2
+		en2.abGrdCol = abGrdCol
+		en2.dis = flags["vis.dis"] == true
+		en2.dPos = flags["vis.dpos"] or "bottom"
+		en2.dGrd = flags["vis.disgrd"] == true
+		local discol, v16 = fn13("vis.discol", color, 1)
+		en2.dCol = { discol, v16 }
+		local dGrdCol = {}
+		local discol2 = fn13("vis.discol2", color)
+		dGrdCol[1] = discol
+		dGrdCol[2] = discol2
+		en2.dGrdCol = dGrdCol
+		en2.wep = flags["vis.wep"] == true
+		en2.wPos = flags["vis.wpos"] or "bottom"
+		en2.wGrd = flags["vis.wepgrd"] == true
+		local wepcol, v17 = fn13("vis.wepcol", color, 1)
+		en2.wCol = { wepcol, v17 }
+		local wGrdCol = {}
+		local wepcol2 = fn13("vis.wepcol2", color)
+		wGrdCol[1] = wepcol
+		wGrdCol[2] = wepcol2
+		en2.wGrdCol = wGrdCol
+		en2.mon = flags["vis.mon"] == true
+		en2.monPos = flags["vis.monpos"] or "right"
+		en2.monGrd = flags["vis.mongrd"] == true
+		local moncol, v18 = fn13("vis.moncol", color, 1)
+		en2.monCol = { moncol, v18 }
+		local monGrdCol = {}
+		local moncol2 = fn13("vis.moncol2", color)
+		monGrdCol[1] = moncol
+		monGrdCol[2] = moncol2
+		en2.monGrdCol = monGrdCol
+		en2.pn = flags["vis.pn"] == true
+		en2.pnPos = flags["vis.pnpos"] or "right"
+		en2.pnGrd = flags["vis.pngrd"] == true
+		local pncol, v19 = fn13("vis.pncol", color, 1)
+		en2.pnCol = { pncol, v19 }
+		local pnGrdCol = {}
+		local pncol2 = fn13("vis.pncol2", color)
+		pnGrdCol[1] = pncol
+		pnGrdCol[2] = pncol2
+		en2.pnGrdCol = pnGrdCol
+		en2.skel = flags["vis.skel"] == true
+		local skelcol, v20 = fn13("vis.skelcol", color, 1)
+		en2.skelCol = { skelcol, v20 }
+		en2.offAr = flags["vis.arrow"] == true
+		en2.offArSz = flags["vis.arrowsz"] or 22
+		en2.offArDis = flags["vis.arrowds"] or 260
+		local arrowcol, v21 = fn13("vis.arrowcol", color, 1)
+		local offArColInno = { arrowcol, v21 }
+		en2.offArColInno = offArColInno
+		en2.offArColMur = offArColInno
+		en2.offArColShf = offArColInno
+		v2.shSet.limDis = flags["vis.limdis"] == true
+		v2.shSet.maxDis = flags["vis.maxdis"] or 500
+	end
+
+	fn14 = function(arg, arg2)
+		local v10 = flags[arg]
+		if typeof(v10) == "table" and typeof(v10.c) == "Color3" then
+			return v10.c
+		end
+
+		if typeof(v10) == "Color3" then
+			return v10
+		end
+		return arg2
+	end
+
+	tbl7 = {
+		Ambient = Lighting.Ambient,
+		OutdoorAmbient = Lighting.OutdoorAmbient,
+		Brightness = Lighting.Brightness,
+		ExposureCompensation = Lighting.ExposureCompensation,
+		ClockTime = Lighting.ClockTime,
+		FogColor = Lighting.FogColor,
+		FogStart = Lighting.FogStart,
+		FogEnd = Lighting.FogEnd,
+		GlobalShadows = Lighting.GlobalShadows,
+		EnvironmentDiffuseScale = Lighting.EnvironmentDiffuseScale,
+		EnvironmentSpecularScale = Lighting.EnvironmentSpecularScale,
+	}
+
+	tbl8 = nil
+
+	fn15 = function()
+		return Lighting:FindFirstChildOfClass("Atmosphere")
+	end
+
+	local function fn29()
+		if tbl8 then
+			return
+		end
+		local v10 = fn15()
+		if not v10 then
+			return
+		end
+
+		tbl8 = {
+			Density = v10.Density,
+			Offset = v10.Offset,
+			Color = v10.Color,
+			Decay = v10.Decay,
+			Glare = v10.Glare,
+			Haze = v10.Haze,
+		}
+	end
+
+	colorCorrectionEffect = nil
+	bloomEffect = nil
+
+	local function fn30()
+		if colorCorrectionEffect and colorCorrectionEffect.Parent then
+			return colorCorrectionEffect
+		end
+		colorCorrectionEffect = Instance.new("ColorCorrectionEffect")
+		colorCorrectionEffect.Name = "\0"
+		colorCorrectionEffect.Parent = Lighting
+		return colorCorrectionEffect
+	end
+
+	local function fn31()
+		if bloomEffect and bloomEffect.Parent then
+			return bloomEffect
+		end
+		bloomEffect = Instance.new("BloomEffect")
+		bloomEffect.Name = "\0"
+		bloomEffect.Parent = Lighting
+		return bloomEffect
+	end
+
+	local function fn32()
+		if flags["world.fullbright"] then
+			local color8 = Color3.new(1, 1, 1)
+
+			if Lighting.Ambient ~= color8 then
+				pcall(function()
+					Lighting.Ambient = color8
+				end)
+			end
+
+			if Lighting.OutdoorAmbient ~= color8 then
+				pcall(function()
+					Lighting.OutdoorAmbient = color8
+				end)
+			end
+		else
+			if Lighting.Ambient ~= tbl7.Ambient then
+				pcall(function()
+					Lighting.Ambient = tbl7.Ambient
+				end)
+			end
+
+			if Lighting.OutdoorAmbient ~= tbl7.OutdoorAmbient then
+				pcall(function()
+					Lighting.OutdoorAmbient = tbl7.OutdoorAmbient
+				end)
+			end
+		end
+
+		if flags["world.expOn"] then
+			local exposureCompensation = (tonumber(flags["world.expVal"]) or 0) / 100
+
+			if math.abs(Lighting.ExposureCompensation - exposureCompensation) > 0.001 then
+				pcall(function()
+					Lighting.ExposureCompensation = exposureCompensation
+				end)
+			end
+		elseif Lighting.ExposureCompensation ~= tbl7.ExposureCompensation then
+			pcall(function()
+				Lighting.ExposureCompensation = tbl7.ExposureCompensation
+			end)
+		end
+
+		if flags["world.timeOn"] then
+			local clockTime = tonumber(flags["world.timeVal"]) or 12
+
+			if math.abs(Lighting.ClockTime - clockTime) > 0.001 then
+				pcall(function()
+					Lighting.ClockTime = clockTime
+				end)
+			end
+		end
+
+		if flags["world.fogOn"] then
+			fn29()
+			local v10 = fn15()
+			local fogEnd = tonumber(flags["world.fogDist"]) or 500
+			local fogCol = fn14("world.fogCol", tbl7.FogColor)
+			local density = math.clamp(100 / math.max(fogEnd, 1), 0, 1)
+
+			if v10 then
+				if math.abs(v10.Density - density) > 0.001 then
+					pcall(function()
+						v10.Density = density
+					end)
+				end
+
+				if v10.Color ~= fogCol then
+					pcall(function()
+						v10.Color = fogCol
+					end)
+				end
+			else
+				if Lighting.FogEnd ~= fogEnd then
+					pcall(function()
+						Lighting.FogEnd = fogEnd
+					end)
+				end
+
+				if Lighting.FogStart ~= 0 then
+					pcall(function()
+						Lighting.FogStart = 0
+					end)
+				end
+
+				if Lighting.FogColor ~= fogCol then
+					pcall(function()
+						Lighting.FogColor = fogCol
+					end)
+				end
+			end
+		else
+			if tbl8 then
+				local v10 = fn15()
+
+				if v10 then
+					if v10.Density ~= tbl8.Density then
+						pcall(function()
+							v10.Density = tbl8.Density
+						end)
+					end
+
+					if v10.Color ~= tbl8.Color then
+						pcall(function()
+							v10.Color = tbl8.Color
+						end)
+					end
+				end
+			end
+
+			if Lighting.FogEnd ~= tbl7.FogEnd then
+				pcall(function()
+					Lighting.FogEnd = tbl7.FogEnd
+				end)
+			end
+
+			if Lighting.FogStart ~= tbl7.FogStart then
+				pcall(function()
+					Lighting.FogStart = tbl7.FogStart
+				end)
+			end
+
+			if Lighting.FogColor ~= tbl7.FogColor then
+				pcall(function()
+					Lighting.FogColor = tbl7.FogColor
+				end)
+			end
+		end
+
+		if flags["world.cc"] then
+			local v10 = fn30()
+			v10.Enabled = true
+			local saturation = (tonumber(flags["world.sat"]) or 0) / 100
+			local brightness = (tonumber(flags["world.bright"]) or 0) / 100
+			local contrast = (tonumber(flags["world.contrast"]) or 0) / 100
+
+			if v10.Saturation ~= saturation then
+				v10.Saturation = saturation
+			end
+
+			if v10.Brightness ~= brightness then
+				v10.Brightness = brightness
+			end
+
+			if v10.Contrast ~= contrast then
+				v10.Contrast = contrast
+			end
+
+			local tint = fn14("world.tint", Color3.new(1, 1, 1))
+
+			if v10.TintColor ~= tint then
+				v10.TintColor = tint
+			end
+		elseif colorCorrectionEffect then
+			colorCorrectionEffect.Enabled = false
+		end
+
+		if flags["world.bloom"] then
+			local v10 = fn31()
+			v10.Enabled = true
+			local intensity = (tonumber(flags["world.bloomI"]) or 40) / 100
+			local size = tonumber(flags["world.bloomS"]) or 24
+			local threshold = (tonumber(flags["world.bloomT"]) or 200) / 100
+
+			if v10.Intensity ~= intensity then
+				v10.Intensity = intensity
+			end
+
+			if v10.Size ~= size then
+				v10.Size = size
+			end
+
+			if v10.Threshold ~= threshold then
+				v10.Threshold = threshold
+			end
+		elseif bloomEffect then
+			bloomEffect.Enabled = false
+		end
+
+		if flags["world.noshadows"] then
+			if Lighting.GlobalShadows ~= false then
+				pcall(function()
+					Lighting.GlobalShadows = false
+				end)
+			end
+		elseif Lighting.GlobalShadows ~= tbl7.GlobalShadows then
+			pcall(function()
+				Lighting.GlobalShadows = tbl7.GlobalShadows
+			end)
+		end
+	end
+
+	local flag = false
+
+	local lib2 = loadstring([[local _r,_gf=...
+local vis_tick,world_tick=0,0
+return function()
+    local frm=_gf()
+    if frm-vis_tick>=6 then vis_tick=frm; _r.syncvis() end
+    if frm-world_tick>=6 then world_tick=frm; _r.syncworld() end
+    local best=nil
+    if _r.f["rage.on"]~=false then best=_r.findtarget()end
+    _r.state.aim=best and best.aim or nil
+    _r.state.info=best
+    if _r.f["legit.on"]then
+        local prev=_r.state.legitTarget
+        local cur=_r.legitFindTarget()
+        if prev and prev.player and prev.player.Parent and _r.isenemy(prev.player)then
+            local pch=prev.player.Character
+            local phu=pch and pch:FindFirstChildOfClass("Humanoid")
+            if phu and phu.Health>0 then
+                local pgun=_r.fgun()
+                if pgun and _r.rageAllowedFor(pgun)then
+                    local pev=_r.legitEvalEnemy(prev.player,pgun,_r.statv(pgun,"Penetration",0),_r.statv(pgun,"Range",512))
+                    if pev then
+                        cur={aim=pev.aim,part=pev.part,player=prev.player,damageMod=pev.mod,dmg=pev.dmg,walls=pev.walls or 0,hitPos=pev.hitPos,normal=pev.normal,hitchance=pev.hitchance,fgun=pgun}
+                    end
+                end
+            end
+        end
+        _r.state.legitTarget=cur
+    else
+        _r.state.legitTarget=nil
+    end
+    _r.applytp()
+    local ct=_r.ensureclt()
+    if not ct then return false end
+    local sr=_r.f["rage.on"]and _r.f["rage.af"]~=false and best and _r.canshoot()
+    local direct=sr and _r.f["rage.rapid"]
+    local lsr=_r.f["legit.on"]and _r.f["legit.af"]and _r.state.legitTarget and _r.canshoot()
+    if (sr and not direct)or lsr then
+        ct.Held=true
+        return true, direct, best
+    end
+    return false, direct, best
+end]])({
+		state = tbl2,
+		syncvis = fn28,
+		syncworld = fn32,
+		findtarget = fn8,
+		f = flags,
+		legitFindTarget = fn17,
+		isenemy = fn3,
+		fgun = fn4,
+		rageAllowedFor = fn6,
+		statv = fn7,
+		legitEvalEnemy = fn9,
+		applytp = fn22,
+		ensureclt = fn19,
+		canshoot = fn20,
+		holding = fn21,
+		firedirect = fn27,
+	}, function()
+		return n
+	end)
+
+	tbl3.main = RunService.RenderStepped:Connect(function()
+		if not tbl2.alive then
+			return
+		end
+		n += 1
+		local v10, v11, v12 = lib2()
+		if v10 == nil then
+			return
+		end
+
+		if v10 == true then
+			flag = true
+		else
+			local v13 = fn19()
+
+			if v13 then
+				if flag and not fn21() then
+					v13.Held = false
+					v13.Held2 = false
+					flag = false
+				elseif v11 and flag then
+					v13.Held = false
+					v13.Held2 = false
+					flag = false
+				end
+			end
+		end
+
+		if v11 and v12 then
+			fn27(v12)
+		end
+	end)
+
+	local v10 = nil
+
+	local function fn33()
+		if v10 then
+			return v10
+		end
+		local playerScripts = localPlayer:FindFirstChild("PlayerScripts")
+		if not playerScripts then
+			return nil
+		end
+		local v11 = nil
+
+		for _, descendant in ipairs(playerScripts:GetDescendants()) do
+			if descendant.Name == "MasterControl" and descendant:IsA("ModuleScript") then
+				v11 = descendant
+				break
+			else
+				v11 = nil
+			end
+		end
+
+		if not v11 then
+			return nil
+		end
+		local ok, result = pcall(require, v11)
+
+		if ok then
+			v10 = result
+		end
+
+		return v10
+	end
+
+	local function fn34()
+		local v11 = fn33()
+		if not v11 then
+			return false
+		end
+
+		if getgenv().rig_mc_hooked then
+			return true
+		end
+		local getMoveVector = v11.GetMoveVector
+		getgenv().rig_mc_gmv = getMoveVector
+
+		v11.GetMoveVector = function(arg)
+			local rig2 = getgenv().rig
+			if rig2 and rig2.state and rig2.state.alive and rig2.menu.flags["rage.on"] and rig2.menu.flags["rage.stop"] and rig2.state.info then
+				return Vector3.new()
+			end
+			return getgenv().rig_mc_gmv(arg)
+		end
+
+		getgenv().rig_mc_hooked = true
+		return true
+	end
+
+	local wait2 = task.wait
+
+	local lib3 = loadstring([[local _fn,_tw=...
+return function()
+for _=1,20 do
+    if _fn()then break end
+    _tw(0.5)
+end
+end]])(fn34, wait2)
+
+	task.spawn(lib3)
+	local v11 = nil
+
+	fn16 = function(arg)
+		if not v11 then
+			return
+		end
+		local linearVelocity = arg and arg:FindFirstChild("LinearVelocity")
+
+		if linearVelocity then
+			pcall(function()
+				linearVelocity.Enabled = v11.Enabled
+				linearVelocity.MaxAxesForce = v11.MaxAxesForce
+				linearVelocity.VectorVelocity = v11.VectorVelocity
+				linearVelocity.VelocityConstraintMode = v11.VelocityConstraintMode
+				linearVelocity.RelativeTo = v11.RelativeTo
+				linearVelocity.ForceLimitMode = v11.ForceLimitMode
+				linearVelocity.ForceLimitsEnabled = v11.ForceLimitsEnabled
+			end)
+		end
+
+		v11 = nil
+	end
+
+	local function fn35()
+		local v12 = fn33()
+		local result = nil
+
+		if v12 then
+			local ok
+			ok, result = pcall(v12.GetMoveVector, v12)
+			ok = ok and typeof(result) == "Vector3" and result.Magnitude > 0
+			local v13 = nil
+
+			if not ok then
+				result = v13
+			end
+		end
+
+		if not result then
+			result = Vector3.new()
+
+			if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+				result += Vector3.new(0, 0, -1)
+			end
+
+			if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+				result += Vector3.new(0, 0, 1)
+			end
+
+			if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+				result += Vector3.new(-1, 0, 0)
+			end
+
+			if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+				result += Vector3.new(1, 0, 0)
+			end
+
+			if result.Magnitude < 0.01 then
+				return nil
+			end
+		end
+
+		local currentCamera = Workspace.CurrentCamera
+		if not currentCamera then
+			return nil
+		end
+		local vector = Vector3.new(currentCamera.CFrame.LookVector.X, 0, currentCamera.CFrame.LookVector.Z)
+		local vector2 = Vector3.new(currentCamera.CFrame.RightVector.X, 0, currentCamera.CFrame.RightVector.Z)
+
+		if vector.Magnitude > 0 then
+			vector = vector.Unit
+		end
+
+		if vector2.Magnitude > 0 then
+			vector2 = vector2.Unit
+		end
+
+		local n6 = vector * -result.Z + vector2 * result.X
+		if n6.Magnitude < 0.01 then
+			return nil
+		end
+		return n6.Unit, vector
+	end
+
+	local lib4 = loadstring([[local _r=...
+return function()
+    if not _r.state.alive then return end
+    _r.applyaa()
+end]])({ state = tbl2, applyaa = fn25 })
+
+	tbl3.aa = RunService.Heartbeat:Connect(lib4)
+	local tbl9 = { state = tbl2, f = flags, uis = UserInputService, lp = localPlayer, Enum = Enum }
+
+	local lib5 = loadstring([[local _r=...
+return function()
+    if not _r.state.alive then return end
+    if not _r.f["mv.bhop"]then return end
+    if not _r.uis:IsKeyDown(_r.Enum.KeyCode.Space)then return end
+    local ch=_r.lp.Character
+    local hu=ch and ch:FindFirstChildOfClass("Humanoid")
+    if not hu then return end
+    local st=hu:GetState()
+    if st==_r.Enum.HumanoidStateType.Freefall or st==_r.Enum.HumanoidStateType.Jumping then return end
+    hu:ChangeState(_r.Enum.HumanoidStateType.Jumping)
+end]])(tbl9)
+
+	tbl3.bhop = RunService.RenderStepped:Connect(lib5)
+
+	local tbl10 = {
+		state = tbl2,
+		lp = localPlayer,
+		f = flags,
+		mv_releaseLV = fn16,
+		mv_wishDir = fn35,
+		Enum = Enum,
+		math = math,
+		Vector3 = Vector3,
+	}
+
+	local lib6 = loadstring([[local _r=...
+return function()
+    if not _r.state.alive then return end
+    local ch=_r.lp.Character
+    local hrp=ch and ch:FindFirstChild("HumanoidRootPart")
+    local hu=ch and ch:FindFirstChildOfClass("Humanoid")
+    if not ch or not hrp or not hu then return end
+    if not _r.f["mv.strafe"]then
+        _r.mv_releaseLV(hrp); getgenv().mv_lastYaw=nil; return
+    end
+    local st=hu:GetState()
+    if st~=_r.Enum.HumanoidStateType.Freefall and st~=_r.Enum.HumanoidStateType.Jumping then
+        _r.mv_releaseLV(hrp); getgenv().mv_lastYaw=nil; return
+    end
+    local wish,look=_r.mv_wishDir()
+    if not wish then _r.mv_releaseLV(hrp); return end
+    if _r.f["mv.sauto"]~=false and look and look.Magnitude>0.01 then
+        local yaw=_r.math.atan2(look.X,look.Z)
+        local ly=getgenv().mv_lastYaw
+        if ly then
+            local dyaw=yaw-ly
+            if dyaw>_r.math.pi then dyaw=dyaw-2*_r.math.pi end
+            if dyaw<-_r.math.pi then dyaw=dyaw+2*_r.math.pi end
+            if _r.math.abs(dyaw)>0.002 then
+                local right=_r.Vector3.new(-look.Unit.Z,0,look.Unit.X)
+                local blend=_r.math.clamp(_r.math.abs(dyaw)*8,0,0.6)
+                wish=wish+(dyaw<0 and right or -right)*blend
+                if wish.Magnitude>0.01 then wish=wish.Unit end
+            end
+        end
+        getgenv().mv_lastYaw=yaw
+    end
+    local lv=hrp:FindFirstChild("LinearVelocity")
+    if not lv then return end
+    if getgenv().mv_savedLV==nil then
+        getgenv().mv_savedLV={
+            Enabled=lv.Enabled, MaxAxesForce=lv.MaxAxesForce,
+            VectorVelocity=lv.VectorVelocity, VelocityConstraintMode=lv.VelocityConstraintMode,
+            RelativeTo=lv.RelativeTo, ForceLimitMode=lv.ForceLimitMode, ForceLimitsEnabled=lv.ForceLimitsEnabled,
+        }
+    end
+    local spd=_r.f["mv.smax"]or 42
+    lv.RelativeTo=_r.Enum.ActuatorRelativeTo.World
+    lv.VelocityConstraintMode=_r.Enum.VelocityConstraintMode.Vector
+    lv.ForceLimitMode=_r.Enum.ForceLimitMode.PerAxis
+    lv.ForceLimitsEnabled=true
+    lv.MaxAxesForce=_r.Vector3.new(1e7,0,1e7)
+    lv.VectorVelocity=_r.Vector3.new(wish.X*spd,0,wish.Z*spd)
+    lv.Enabled=true
+end]])(tbl10)
+
+	tbl3.strafe = RunService.Stepped:Connect(lib6)
+end
+
+tbl3.strafe_reset = localPlayer.CharacterAdded:Connect(function()end)
+local rigVis
+rigVis = Workspace:FindFirstChild("__rig_vis")
+
+if not rigVis then
+	rigVis = Instance.new("Folder")
+	rigVis.Name = "__rig_vis"
+	rigVis.Parent = Workspace
+end
+
+local fn17
+
+do
+	local v7 = Instance
+	local v8 = Vector3
+	local v9 = ColorSequence
+	local v10 = NumberSequence
+	local v11 = NumberSequenceKeypoint
+	local v12 = tick
+	local v13 = pcall
+	local v14 = Enum
+	local defer = task.defer
+
+	local lib = loadstring([[local _f,_vis,_readCol,_rs,_Inst,_V3,_CS,_NS,_NSK,_tick,_pcall,_Enum,_td=...
+return function(fromPos, toPos, _state)
+    if not _f["vis.tracer"] then return end
+    if typeof(fromPos)~="Vector3"or typeof(toPos)~="Vector3"then return end
+    _state.dbg_tracer_from=fromPos
+    _state.dbg_tracer_to=toPos
+    _state.dbg_tracer_count=(_state.dbg_tracer_count or 0)+1
+    _td(function()
+        if not _vis or not _vis.Parent then return end
+        local dur=(_f["vis.tracerdur"]or 350)/1000
+        local widthPx=(_f["vis.tracerwidth"]or 5)/30
+        local col=_readCol("vis.tracercol",Color3.fromRGB(120,220,255))
+        local p1=_Inst.new("Part")
+        p1.Anchored=true;p1.CanCollide=false;p1.CanQuery=false;p1.CanTouch=false;p1.Massless=true
+        p1.Size=_V3.new(0.05,0.05,0.05);p1.Transparency=1;p1.Position=fromPos;p1.Parent=_vis
+        local p2=p1:Clone();p2.Position=toPos;p2.Parent=_vis
+        local a1=_Inst.new("Attachment",p1)
+        local a2=_Inst.new("Attachment",p2)
+        local beam=_Inst.new("Beam")
+        beam.Attachment0=a1;beam.Attachment1=a2
+        beam.Color=_CS.new(col);beam.Width0=widthPx;beam.Width1=widthPx
+        beam.Texture="rbxassetid://6060542021";beam.TextureLength=1
+        beam.TextureMode=_Enum.TextureMode.Stretch;beam.TextureSpeed=0
+        beam.LightEmission=1;beam.LightInfluence=0;beam.FaceCamera=true
+        local function seq(mid)
+            return _NS.new({_NSK.new(0,1),_NSK.new(0.12,mid),_NSK.new(0.88,mid),_NSK.new(1,1)})
+        end
+        beam.Transparency=seq(0);beam.Parent=p1
+        local t0=_tick()
+        while _tick()-t0<dur do
+            beam.Transparency=seq((_tick()-t0)/dur)
+            _rs.RenderStepped:Wait()
+        end
+        _pcall(function()p1:Destroy()end)
+        _pcall(function()p2:Destroy()end)
+    end)
+end]])(flags, rigVis, fn14, RunService, v7, v8, v9, v10, v11, v12, v13, v14, defer)
+
+	fn17 = function(arg, arg2)
+		if typeof(arg) ~= "Vector3" or typeof(arg2) ~= "Vector3" then
+			return
+		end
+		tbl2.dbg_tracer_cam = Workspace.CurrentCamera and Workspace.CurrentCamera.CFrame.Position
+		tbl2.dbg_tracer_lookD = Workspace.CurrentCamera and Workspace.CurrentCamera.CFrame.LookVector
+		tbl2.dbg_tracer_hit_dist = (arg2 - arg).Magnitude
+		lib(arg, arg2, tbl2)
+	end
+end
+
+fn12 = function()
+	local currentCamera = Workspace.CurrentCamera
+	if not currentCamera then
+		return nil
+	end
+	local thirdPerson = Workspace:FindFirstChild("ThirdPerson")
+
+	if not (thirdPerson and thirdPerson.Value == true) then
+		local arms = currentCamera:FindFirstChild("Arms")
+
+		if arms then
+			local n2Flash = arms:FindFirstChild("2Flash")
+			if n2Flash and n2Flash:IsA("BasePart") then
+				return n2Flash.Position
+			end
+			local flash = arms:FindFirstChild("Flash")
+			if flash and flash:IsA("BasePart") then
+				return flash.Position
+			end
+		end
+	end
+
+	local character = localPlayer.Character
+	character = character and character:FindFirstChild("Gun")
+
+	if character and character:IsA("BasePart") then
+		local flash = character:FindFirstChild("Flash")
+
+		if flash then
+			if flash:IsA("BasePart") then
+				return flash.Position
+			end
+
+			if flash:IsA("Attachment") then
+				return flash.WorldPosition
+			end
+		end
+
+		return character.Position
+	end
+
+	return currentCamera.CFrame.Position
+end
+
+local fn18
+
+local function fn19()
+	local tbl9 = { Workspace.Debris, localPlayer.Character, Workspace.CurrentCamera }
+	local rayIgnore = Workspace:FindFirstChild("Ray_Ignore")
+
+	if rayIgnore then
+		table.insert(tbl9, rayIgnore)
+	end
+
+	if rigVis then
+		table.insert(tbl9, rigVis)
+	end
+
+	if chams_partHost then
+		table.insert(tbl9, chams_partHost)
+	end
+
+	if chams_hlHost then
+		table.insert(tbl9, chams_hlHost)
+	end
+
+	local map = Workspace:FindFirstChild("Map")
+
+	if map then
+		local clips = map:FindFirstChild("Clips")
+		local spawnPoints = map:FindFirstChild("SpawnPoints")
+
+		if clips then
+			table.insert(tbl9, clips)
+		end
+
+		if spawnPoints then
+			table.insert(tbl9, spawnPoints)
+		end
+	end
+
+	local v7 = fn()
+	local v8 = fn2()
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player ~= localPlayer then
+			local character = player.Character
+
+			if not (not character or not character:FindFirstChild("UpperTorso")) then
+				local status = player:FindFirstChild("Status")
+				status = status and status:FindFirstChild("Team")
+
+				if v7 == "competitive" or v7 == "deathmatch" or status and status.Value ~= v8 then
+					local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+					local gun = character:FindFirstChild("Gun")
+					local head = character:FindFirstChild("Head")
+					local backC4 = character:FindFirstChild("BackC4")
+
+					if humanoidRootPart then
+						table.insert(tbl9, humanoidRootPart)
+					end
+
+					if gun then
+						table.insert(tbl9, gun)
+					end
+
+					if head then
+						table.insert(tbl9, head)
+					end
+
+					if backC4 then
+						table.insert(tbl9, backC4)
+					end
+
+					for i = 1, 15 do
+						local v9 = character:FindFirstChild("Hat" .. i)
+
+						if v9 then
+							table.insert(tbl9, v9)
+						end
+					end
+				else
+					table.insert(tbl9, character)
+				end
+			end
+		end
+	end
+
+	return tbl9
+end
+
+fn18 = function(arg, arg2, arg3)
+	if typeof(arg) ~= "Vector3" or typeof(arg2) ~= "Vector3" then
+		return nil
+	end
+	local n2 = (arg3 and fn7(arg3, "Penetration", 0) or 0) * 0.01
+	local unit = arg2.Magnitude > 0 and arg2.Unit or Vector3.new(0, 0, -1)
+	local n3 = arg2.Magnitude * 0.0625
+
+	if n3 <= 0 then
+		n3 = 8
+	end
+
+	local n4 = unit * n3
+	local v7 = fn19()
+	local v8 = table.create(#v7 + 8)
+
+	for i, v9 in ipairs(v7) do
+		v8[i] = v9
+	end
+
+	local raycastParams = RaycastParams.new()
+	raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+	raycastParams.IgnoreWater = true
+	local raycastParams2 = RaycastParams.new()
+	raycastParams2.FilterType = Enum.RaycastFilterType.Include
+	raycastParams2.IgnoreWater = true
+	local n5 = arg + arg2
+	local n6 = 0
+	local n7 = 0
+	local n8 = arg2
+	local hit = arg
+
+	for i = 1, 14 do
+		if n8.Magnitude <= 0.01 then
+			return n5
+		end
+		raycastParams.FilterDescendantsInstances = v8
+		local hit2 = Workspace:Raycast(hit, n8, raycastParams)
+		if not hit2 then
+			return n5
+		end
+		local instance = hit2.Instance
+		n5 = hit2.Position
+		local parent = instance.Parent
+		if parent and parent:FindFirstChild("Humanoid") and (instance.Transparency < 1 or instance.Name == "HeadHB") then
+			return n5
+		end
+		local n9
+
+		if tbl4[instance.Material] then
+			n9 = 3
+		else
+			n9 = 1
+
+			if tbl5[instance.Material] then
+				n9 = 2
+			end
+		end
+
+		if instance.Name == "Grate" or tbl6[instance.Material] then
+			n9 = 0.1
+		end
+
+		local rayIgnore = Workspace:FindFirstChild("Ray_Ignore")
+		local debris = Workspace:FindFirstChild("Debris")
+
+		if instance.Transparency == 1 or instance.CanCollide == false or instance.Name == "Glass" or instance.Name == "Cardboard" or rayIgnore and instance:IsDescendantOf(rayIgnore) or debris and instance:IsDescendantOf(debris) or parent and parent.Name == "Hitboxes" then
+			n9 = 0
+		end
+
+		if instance.Name == "nowallbang" then
+			return n5
+		end
+		local partModifier = instance:FindFirstChild("PartModifier")
+
+		if partModifier then
+			n9 = tonumber(partModifier.Value) or n9
+		end
+
+		if n2 <= 0 and n9 > 0 then
+			return n5
+		end
+		local n10 = n5 + n4
+		local n11 = n4 * -2
+		raycastParams2.FilterDescendantsInstances = { instance }
+		hit = Workspace:Raycast(n10, n11, raycastParams2)
+		hit = hit and hit.Position or n10 + n11
+		n6 = math.min(n2, n6 + (hit - n5).Magnitude * n9)
+
+		if n9 > 0 then
+			n7 += 1
+		end
+
+		if n2 > 0 and n6 >= n2 then
+			return n5
+		end
+
+		if n7 >= 4 then
+			return n5
+		end
+		table.insert(v8, instance)
+		local v9 = (hit - arg):Dot(unit)
+		local n12 = arg2:Dot(unit) - v9
+		if n12 <= 0.5 then
+			return hit
+		end
+		n8 = unit * n12
+	end
+
+	return n5
+end
+
+local fn20
+
+fn20 = function()
+	local v7 = fn12()
+	local v8 = fn4()
+	local lastRay = tbl2.lastRay
+	local flag = lastRay and typeof(lastRay.o) == "Vector3" and typeof(lastRay.d) == "Vector3"
+
+	if flag then
+		local t = lastRay.t
+		flag = tick() - t < 0.15
+	end
+
+	if flag then
+		return v7 or lastRay.o, fn18(lastRay.o, lastRay.d, v8) or lastRay.o + lastRay.d
+	end
+	local info = tbl2.info
+	if info and info.hitPos then
+		return v7, info.hitPos
+	end
+	local currentCamera = Workspace.CurrentCamera
+	if not currentCamera then
+		return v7, nil
+	end
+	local position = currentCamera.CFrame.Position
+	local n2 = currentCamera.CFrame.LookVector * 500
+	return v7 or position, fn18(position, n2, v8) or position + n2
+end
+
+local fn21
+
+fn21 = function()
+	if typeof(gethui) == "function" then
+		local ok, result = pcall(gethui)
+		if ok and result then
+			return result
+		end
+	end
+
+	return game:GetService("CoreGui")
+end
+
+local fn22, fn23
+
+do
+	local tbl9 = { HumanoidRootPart = true, HeadHB = true, FakeHead = true }
+	local tbl10 = { Hitboxes = true }
+	local tbl11 = {}
+	local v7 = nil
+	local v8 = nil
+
+	local function fn24()
+		if not v7 or not v7.Parent then
+			local folder = Instance.new("Folder")
+			folder.Name = "__rig_hl"
+			folder.Parent = fn21()
+			v7 = folder
+		end
+
+		if not v8 or not v8.Parent then
+			local folder = Instance.new("Folder")
+			folder.Name = "__rig_cparts"
+			folder.Parent = Workspace
+			v8 = folder
+		end
+	end
+
+	local function fn25(arg, arg2)
+		if not arg:IsA("BasePart") then
+			return false
+		end
+
+		if tbl9[arg.Name] then
+			return false
+		end
+		local parent = arg.Parent
+		if parent and tbl10[parent.Name] then
+			return false
+		end
+
+		if arg2 then
+			if (arg.Position - arg2.Position).Magnitude > 10 then
+				return false
+			end
+		end
+
+		local size = arg.Size
+		if size.X > 4 or size.Y > 4 or size.Z > 4 then
+			return false
+		end
+		local specialMesh = arg:FindFirstChildOfClass("SpecialMesh")
+
+		if specialMesh then
+			local scale = specialMesh.Scale
+			if scale.X > 4 or scale.Y > 4 or scale.Z > 4 then
+				return false
+			end
+		end
+
+		return true
+	end
+
+	local function fn26(arg)
+		local ok, result = pcall(function()
+			return arg:Clone()
+		end)
+
+		local part
+
+		if ok and result and result:IsA("BasePart") then
+			part = result
+
+			for _, child in ipairs(part:GetChildren()) do
+				if not (child:IsA("SpecialMesh") or child:IsA("BlockMesh") or child:IsA("CylinderMesh")) then
+					pcall(function()
+						child:Destroy()
+					end)
+				else
+					pcall(function()
+						child.TextureId = ""
+					end)
+
+					pcall(function()
+						child.VertexColor = Vector3.one
+					end)
+				end
+			end
+
+			if part:IsA("MeshPart") then
+				pcall(function()
+					part.TextureID = ""
+				end)
+			end
+		else
+			part = Instance.new("Part")
+
+			pcall(function()
+				part.Shape = arg.Shape
+			end)
+		end
+
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanQuery = false
+		part.CanTouch = false
+		part.Massless = true
+		part.CastShadow = false
+		part.Material = Enum.Material.SmoothPlastic
+		part.Reflectance = 0
+		part.Transparency = 0
+		part.Color = Color3.fromRGB(60, 140, 255)
+		return part
+	end
+
+	local function fn27(arg, arg2)
+		if arg.srcSeen[arg2] then
+			return
+		end
+		local model = arg2:FindFirstAncestorOfClass("Model")
+		if not fn25(arg2, model and model:FindFirstChild("HumanoidRootPart")) then
+			return
+		end
+		local v9 = fn26(arg2)
+		v9.Parent = arg.model
+		arg.parts[arg2] = v9
+		arg.srcRefs[arg2] = arg2
+		arg.srcSeen[arg2] = true
+
+		if not arg.model.PrimaryPart then
+			arg.model.PrimaryPart = v9
+		end
+	end
+
+	local function fn28(arg)
+		fn24()
+		local character = arg.Character
+		if not character then
+			return nil
+		end
+		local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+		local model = Instance.new("Model")
+		model.Name = "c" .. arg.UserId
+		model.Parent = v8
+		local tbl12 = { model = model, parts = {}, srcRefs = {}, srcSeen = {}, sigs = {} }
+		local v9 = nil
+
+		for _, descendant in ipairs(character:GetDescendants()) do
+			if fn25(descendant, humanoidRootPart) then
+				local v10 = fn26(descendant)
+				v10.Parent = model
+				tbl12.parts[descendant] = v10
+				tbl12.srcRefs[descendant] = descendant
+				tbl12.srcSeen[descendant] = true
+				v9 = v9 or v10
+			end
+		end
+
+		if v9 then
+			model.PrimaryPart = v9
+		end
+
+		tbl12.sigs.added = character.DescendantAdded:Connect(luraph_runtime3)
+		tbl12.sigs.removed = character.DescendantRemoving:Connect(luraph_runtime4)
+		local highlight = Instance.new("Highlight")
+		highlight.Adornee = model
+		highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+		highlight.Enabled = true
+		highlight.FillTransparency = 0
+		highlight.OutlineTransparency = 1
+		highlight.FillColor = fn14("vis.chamscol", Color3.fromRGB(60, 140, 255))
+		highlight.OutlineColor = fn14("vis.chamsolcol", Color3.new(0, 0, 0))
+		highlight.Parent = v7
+		tbl12.highlight = highlight
+		return tbl12
+	end
+
+	local function fn29(arg)
+		local v9 = tbl11[arg]
+		if not v9 then
+			return
+		end
+
+		if v9.sigs then
+			for _, sig in pairs(v9.sigs) do
+				pcall(function()
+					sig:Disconnect()
+				end)
+			end
+		end
+
+		if v9.highlight then
+			pcall(function()
+				v9.highlight:Destroy()
+			end)
+		end
+
+		if v9.model then
+			pcall(function()
+				v9.model:Destroy()
+			end)
+		end
+
+		tbl11[arg] = nil
+	end
+
+	fn22 = function()
+		for k in pairs(tbl11) do
+			fn29(k)
+		end
+
+		if v7 then
+			pcall(function()
+				v7:Destroy()
+			end)
+		end
+
+		if v8 then
+			pcall(function()
+				v8:Destroy()
+			end)
+		end
+
+		v7 = nil
+		v8 = nil
+	end
+
+	local tbl12 = {
+		ensureChamsHost = fn24,
+		readCol = fn14,
+		f = flags,
+		ws = Workspace,
+		plrs = Players,
+		lp = localPlayer,
+		isenemy = fn3,
+		chams_map = tbl11,
+		killChamsFor = fn29,
+		buildChamsFor = fn28,
+		isChamsPart = fn25,
+		makeChamsPart = fn26,
+		clearChams = fn22,
+		state = tbl2,
+	}
+
+	local v9 = tick
+	local v10 = ipairs
+	local v11 = pairs
+	local v12 = pcall
+	local v13 = Enum
+
+	local lib = loadstring([[local _r,_tick,_ipairs,_pairs,_pcall,_Enum=...
+local lc,loc,lft,lot
+return function()
+    _r.ensureChamsHost()
+    local col=_r.readCol("vis.chamscol",Color3.fromRGB(60,140,255))
+    local olCol=_r.readCol("vis.chamsolcol",Color3.new(0,0,0))
+    local mat=_r.f["vis.chamsMat"]=="forcefield" and _Enum.Material.ForceField or _Enum.Material.SmoothPlastic
+    local ff=mat==_Enum.Material.ForceField
+    local fillTrans=ff and 1 or 0
+    local olTrans=_r.f["vis.chamsol"] and 0 or 1
+    local colChanged=col~=lc or olCol~=loc or fillTrans~=lft or olTrans~=lot
+    lc,loc,lft,lot=col,olCol,fillTrans,olTrans
+    for _,p in _ipairs(_r.plrs:GetPlayers())do
+        if p~=_r.lp and _r.isenemy(p)then
+            local ch=p.Character
+            local entry=_r.chams_map[p]
+            if not ch then
+                if entry then _r.killChamsFor(p)end
+            else
+                if not entry or entry._char~=ch then
+                    if entry then _r.killChamsFor(p)end
+                    entry=_r.buildChamsFor(p)
+                    if entry then entry._char=ch; _r.chams_map[p]=entry end
+                end
+                if entry and entry._char==ch then
+                    local now=_tick()
+                    local stagger=1.5+(p.UserId%10)*0.2
+                    if not entry._lastRescan or now-entry._lastRescan>stagger then
+                        entry._lastRescan=now
+                        local hrp=ch:FindFirstChild("HumanoidRootPart")
+                        for _,src in _ipairs(ch:GetDescendants())do
+                            if not entry.srcSeen[src]and src:IsA("BasePart")and _r.isChamsPart(src,hrp)then
+                                local cl=_r.makeChamsPart(src)
+                                cl.Parent=entry.model
+                                entry.parts[src]=cl
+                                entry.srcRefs[src]=src
+                                entry.srcSeen[src]=true
+                                if not entry.model.PrimaryPart then entry.model.PrimaryPart=cl end
+                            end
+                        end
+                    end
+                end
+                if entry then
+                    for src,cl in _pairs(entry.parts)do
+                        if src and src.Parent then
+                            local sz=src.Size
+                            if cl.Size~=sz then cl.Size=sz end
+                            cl.CFrame=src.CFrame
+                            if cl.Color~=col then cl.Color=col end
+                            if cl.Transparency~=0 then cl.Transparency=0 end
+                            if cl.Material~=mat then cl.Material=mat end
+                        else
+                            _pcall(function()cl:Destroy()end)
+                            entry.parts[src]=nil
+                            entry.srcRefs[src]=nil
+                            entry.srcSeen[src]=nil
+                        end
+                    end
+                    local hl=entry.highlight
+                    if hl then
+                        if hl.FillColor~=col then hl.FillColor=col end
+                        if hl.OutlineColor~=olCol then hl.OutlineColor=olCol end
+                        if hl.FillTransparency~=fillTrans then hl.FillTransparency=fillTrans end
+                        if hl.OutlineTransparency~=olTrans then hl.OutlineTransparency=olTrans end
+                    end
+                end
+            end
+        else
+            if _r.chams_map[p]then _r.killChamsFor(p)end
+        end
+    end
+end]])(tbl12, v9, v10, v11, v12, v13)
+
+	local flag = false
+	local v14 = pcall
+
+	local lib2 = loadstring([[local _r,_upd,_pc=...
+return function()
+    if not _r.state.alive then return end
+    local chams_on=_r.f["vis.on"]and _r.f["vis.chams"]
+    if not chams_on then
+        return false
+    end
+    _pc(_upd)
+    return true
+end]])(tbl12, lib, v14)
+
+	tbl3.chams = RunService.RenderStepped:Connect(function()
+		if lib2() == false then
+			if flag then
+				fn22()
+				flag = false
+			end
+		else
+			flag = true
+		end
+	end)
+
+	local tbl13 = {
+		["Left Arm"] = true,
+		["Right Arm"] = true,
+		LeftArm = true,
+		RightArm = true,
+		LeftHand = true,
+		RightHand = true,
+		["Left Hand"] = true,
+		["Right Hand"] = true,
+		LeftUpperArm = true,
+		RightUpperArm = true,
+		LeftLowerArm = true,
+		RightLowerArm = true,
+		PCArms = true,
+		SPArms = true,
+		Arms1 = true,
+		Arms2 = true,
+		Glove = true,
+		Sleeve = true,
+		Skin = true,
+		Cuff = true,
+		Wrist = true,
+		Watch = true,
+		Bracelet = true,
+		Ring = true,
+		Finger = true,
+		Fingers = true,
+		Nail = true,
+	}
+
+	local function fn30(arg)
+		while arg and arg.Name ~= "Arms" do
+			if tbl13[arg.Name] then
+				return true
+			end
+			arg = arg.Parent
+		end
+
+		return false
+	end
+
+	local tbl14 = {}
+	local tbl15 = {}
+	local folder = nil
+	local v15 = nil
+
+	pcall(function()
+		local rigTc = Workspace:FindFirstChild("__rig_tc")
+
+		if rigTc then
+			rigTc:Destroy()
+		end
+	end)
+
+	local function fn31()
+		if folder and folder.Parent then
+			return
+		end
+		folder = Instance.new("Folder")
+		folder.Name = "__rig_tc"
+		folder.Parent = Workspace
+	end
+
+	local function fn32(arg)
+		if tbl14[arg] then
+			return
+		end
+		fn31()
+		local tbl16 = {}
+
+		for _, child in ipairs(arg:GetChildren()) do
+			if child:IsA("SurfaceAppearance") then
+				table.insert(tbl16, { inst = child, parent = child.Parent })
+
+				pcall(function()
+					child.Parent = folder
+				end)
+			elseif child:IsA("SpecialMesh") or child:IsA("FileMesh") then
+				local textureId = child.TextureId
+
+				if textureId and textureId ~= "" then
+					table.insert(tbl16, { mesh = child, tex = textureId, vc = child.VertexColor })
+
+					pcall(function()
+						child.TextureId = ""
+					end)
+
+					pcall(function()
+						child.VertexColor = Vector3.one
+					end)
+				end
+			end
+		end
+
+		local flag2 = arg:IsA("MeshPart") and arg.TextureID and arg.TextureID ~= ""
+		local textureID = nil
+
+		if flag2 then
+			textureID = arg.TextureID
+
+			pcall(function()
+				arg.TextureID = ""
+			end)
+		end
+
+		tbl14[arg] = { m = arg.Material, c = arg.Color, r = arg.Reflectance, tex = textureID, ov = tbl16 }
+	end
+
+	local function fn33(arg)
+		local v16 = tbl14[arg]
+
+		if v16 and arg and arg.Parent then
+			pcall(function()
+				arg.Material = v16.m
+			end)
+
+			pcall(function()
+				arg.Color = v16.c
+			end)
+
+			pcall(function()
+				arg.Reflectance = v16.r
+			end)
+
+			if v16.tex and arg:IsA("MeshPart") then
+				pcall(function()
+					arg.TextureID = v16.tex
+				end)
+			end
+
+			local v17 = ipairs
+			local ov = v16.ov or {}
+
+			for _, v18 in v17(ov) do
+				if v18.inst then
+					pcall(function()
+						v18.inst.Parent = v18.parent
+					end)
+				elseif v18.mesh then
+					pcall(function()
+						v18.mesh.TextureId = v18.tex
+					end)
+
+					if v18.vc then
+						pcall(function()
+							v18.mesh.VertexColor = v18.vc
+						end)
+					end
+				end
+			end
+		end
+
+		tbl14[arg] = nil
+	end
+
+	fn23 = function()
+		for k in pairs(tbl14) do
+			fn33(k)
+		end
+
+		for k, v16 in pairs(tbl15) do
+			pcall(function()
+				v16:Destroy()
+			end)
+
+			tbl15[k] = nil
+		end
+
+		if folder then
+			pcall(function()
+				folder:Destroy()
+			end)
+		end
+
+		folder = nil
+	end
+
+	local function fn34(adornee, outlineColor)
+		local highlight = tbl15[adornee]
+
+		if not highlight or not highlight.Parent then
+			fn31()
+			highlight = Instance.new("Highlight")
+			highlight.Name = "__rig_hl"
+			highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+			highlight.FillTransparency = 1
+			highlight.OutlineTransparency = 0
+			highlight.Adornee = adornee
+			highlight.Parent = folder
+			tbl15[adornee] = highlight
+		end
+
+		if highlight.OutlineColor ~= outlineColor then
+			highlight.OutlineColor = outlineColor
+		end
+	end
+
+	local function fn35(arg)
+		local v16 = tbl15[arg]
+
+		if v16 then
+			pcall(function()
+				v16:Destroy()
+			end)
+
+			tbl15[arg] = nil
+		end
+	end
+
+	local function fn36(arg, material, color3)
+		fn32(arg)
+
+		if arg.Material ~= material then
+			pcall(function()
+				arg.Material = material
+			end)
+		end
+
+		if arg.Color ~= color3 then
+			pcall(function()
+				arg.Color = color3
+			end)
+		end
+
+		if arg.Reflectance ~= 0 then
+			pcall(function()
+				arg.Reflectance = 0
+			end)
+		end
+	end
+
+	local function fn37()
+		local flag2 = flags["vis.toolOn"] == true
+		local flag3 = flags["vis.handsOn"] == true
+		local currentCamera = Workspace.CurrentCamera
+		currentCamera = currentCamera and currentCamera:FindFirstChild("Arms")
+
+		if not currentCamera then
+			fn23()
+			v15 = nil
+			return
+		end
+
+		if currentCamera ~= v15 then
+			fn23()
+			v15 = currentCamera
+		end
+
+		local visToolMat = flags["vis.toolMat"] or "flat"
+		local visHandsMat = flags["vis.handsMat"] or "flat"
+		local toolFill = fn14("vis.toolFill", Color3.fromRGB(60, 140, 255))
+		local handsFill = fn14("vis.handsFill", Color3.fromRGB(60, 140, 255))
+		local toolOl = fn14("vis.toolOl", Color3.new(0, 0, 0))
+		local handsOl = fn14("vis.handsOl", Color3.new(0, 0, 0))
+		local tbl16 = {}
+
+		for _, descendant in ipairs(currentCamera:GetDescendants()) do
+			if descendant:IsA("BasePart") and descendant.Name ~= "HumanoidRootPart" and descendant.Transparency < 1 then
+				local v16 = fn30(descendant)
+				local v17, v18, v19, v20
+
+				if v16 then
+					v17 = flag3
+					v18 = visHandsMat
+					v19 = handsFill
+					v20 = handsOl
+				else
+					v17 = flag2
+					v18 = visToolMat
+					v19 = toolFill
+					v20 = toolOl
+				end
+
+				tbl16[descendant] = true
+
+				if v17 then
+					if v18 == "forcefield" then
+						fn36(descendant, Enum.Material.ForceField, v19)
+						fn34(descendant, v20)
+					else
+						fn36(descendant, Enum.Material.SmoothPlastic, v19)
+
+						if v16 then
+							fn34(descendant, v20)
+						else
+							fn35(descendant)
+						end
+					end
+				else
+					if tbl14[descendant] then
+						fn33(descendant)
+					end
+
+					fn35(descendant)
+				end
+			end
+		end
+
+		for k in pairs(tbl14) do
+			if not tbl16[k] or not k.Parent then
+				fn33(k)
+			end
+		end
+
+		for k in pairs(tbl15) do
+			if not tbl16[k] or not k.Parent then
+				fn35(k)
+			end
+		end
+	end
+
+	local flag2 = false
+	local v16 = pcall
+
+	local lib3 = loadstring([[local _r,_pc=...
+return function()
+    if not _r.state.alive then return end
+    if not (_r.f["vis.toolOn"]or _r.f["vis.handsOn"]) then return false end
+    _pc(_r.updateTchams)
+    return true
+end]])({ state = tbl2, f = flags, updateTchams = fn37 }, v16)
+
+	tbl3.tchams = RunService.RenderStepped:Connect(function()
+		if lib3() == false then
+			if flag2 then
+				fn23()
+				flag2 = false
+			end
+		else
+			flag2 = true
+		end
+	end)
+
+	local tbl16 = {
+		state = tbl2,
+		f = flags,
+		rmvHas = function(arg)
+			local rmvList = flags["rmv.list"]
+			if type(rmvList) ~= "table" then
+				return false
+			end
+
+			for _, v17 in ipairs(rmvList) do
+				if v17 == arg then
+					return true
+				end
+			end
+
+			return false
+		end,
+		lp = localPlayer,
+		ws = Workspace,
+		pcall = pcall,
+	}
+
+	local lib4 = loadstring([[local _r=...
+return function()
+    if not _r.state.alive then return end
+    local list=_r.f["rmv.list"]
+    if type(list)~="table"or #list==0 then return end
+    if _r.rmvHas("scope")then
+        _r.pcall(function()
+            local gui=_r.lp.PlayerGui:FindFirstChild("GUI")
+            local ch2=gui and gui:FindFirstChild("Crosshairs")
+            if ch2 then
+                local sc=ch2:FindFirstChild("Scope")
+                if sc and sc.Visible then sc.Visible=false end
+                local f1=ch2:FindFirstChild("Frame1")
+                if f1 and f1.Visible then f1.Visible=false end
+                local f2=ch2:FindFirstChild("Frame2")
+                if f2 and f2.Visible then f2.Visible=false end
+            end
+            local cam=_r.ws.CurrentCamera
+            if cam and cam.FieldOfView<68 then cam.FieldOfView=70 end
+        end)
+    end
+    if _r.rmvHas("flash")then
+        _r.pcall(function()
+            local blnd=_r.lp.PlayerGui:FindFirstChild("Blnd")
+            local blind=blnd and blnd:FindFirstChild("Blind")
+            if blind then
+                if blind.BackgroundTransparency~=1 then blind.BackgroundTransparency=1 end
+                if blind.ImageTransparency~=1 then blind.ImageTransparency=1 end
+            end
+            local gui=_r.lp.PlayerGui:FindFirstChild("GUI")
+            local fb=gui and gui:FindFirstChild("Flashbang")
+            if fb and fb.Visible then fb.Visible=false end
+        end)
+    end
+    if _r.rmvHas("smoke")then
+        _r.pcall(function()
+            local ri=_r.ws:FindFirstChild("Ray_Ignore")
+            if ri then
+                local smokes=ri:FindFirstChild("Smokes")
+                if smokes and #smokes:GetChildren()>0 then smokes:ClearAllChildren()end
+                local fires=ri:FindFirstChild("Fires")
+                if fires and #fires:GetChildren()>0 then fires:ClearAllChildren()end
+            end
+        end)
+    end
+end]])(tbl16)
+
+	tbl3.removals = RunService.RenderStepped:Connect(lib4)
+
+	pcall(function()
+		RunService:UnbindFromRenderStep("__rig_cursor")
+	end)
+
+	pcall(function()
+		RunService:BindToRenderStep("__rig_cursor", Enum.RenderPriority.Last.Value + 1, luraph_runtime5)
+	end)
+
+	tbl3.plr_leaving = Players.PlayerRemoving:Connect(luraph_runtime2)
+	local tbl17 = {}
+
+	local function fn38(player)
+		if player == localPlayer then
+			return
+		end
+
+		if tbl17[player] then
+			tbl17[player]:Disconnect()
+		end
+
+		tbl17[player] = player.CharacterAdded:Connect(luraph_runtime6)
+	end
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		fn38(player)
+	end
+
+	tbl3.plr_added = Players.PlayerAdded:Connect(fn38)
+end
+
+if not rawget(getgenv(), "rig_ray") then
+	pcall(function()
+		local tbl9 = {}
+		local v7 = getgenv
+		local v8 = typeof
+
+		local lib = loadstring([[local _ref,_gg,_ws,_t=...
+return function(o,d)
+local st=_gg().rig
+if st and st.state and st.state.alive and _t(o)=="Vector3"and _t(d)=="Vector3"then
+local m=d.Magnitude
+if m>=10 and m<=700 then
+local cam=_ws.CurrentCamera
+local camPos=cam and cam.CFrame.Position
+local nearCam=camPos and(o-camPos).Magnitude<=2
+local horz=math.sqrt(d.X*d.X+d.Z*d.Z)
+local shotLike=horz>math.abs(d.Y)*0.4
+local matchGun=false
+if nearCam and shotLike and st.fgun then
+local gun=st.fgun()
+if gun and gun:FindFirstChild("Range")then
+local exp=gun.Range.Value*0.0625
+if math.abs(m-exp)<=math.max(1,exp*0.05)then matchGun=true end
+end
+end
+if matchGun then
+st.state.lastRay={o=o,d=d,t=tick()}
+st.state.dbg_lastRayMag=d.Magnitude
+st.state.dbg_lastRayCount=(st.state.dbg_lastRayCount or 0)+1
+local fl=st.menu and st.menu.flags
+local info=st.state.info
+if fl and fl["rage.on"]and info and info.part and info.part.Parent then
+d=info.part.Position-o
+elseif fl and fl["legit.on"]then
+local lti=st.state.legitTarget
+if lti and lti.part and lti.part.Parent then d=lti.part.Position-o end
+end
+end
+end
+end
+return _ref[1](o,d)
+end]])(tbl9, v7, Workspace, v8)
+
+		local v9 = hookfunction(Ray.new, newcclosure(lib))
+		tbl9[1] = v9
+		getgenv().rig_ray_orig = v9
+		getgenv().rig_ray = true
+	end)
+end
+
+if not rawget(getgenv(), "rig_tr") then
+	pcall(function()
+		local visualizeModule = ReplicatedStorage:FindFirstChild("VisualizeModule")
+		if not visualizeModule then
+			return
+		end
+		local ok, result = pcall(require, visualizeModule)
+		if not ok or type(result) ~= "table" or type(result.createtrail) ~= "function" then
+			return
+		end
+		local v7 = hookfunction(result.createtrail, newcclosure(luraph_runtime7))
+		getgenv().rig_tr_orig = v7
+		getgenv().rig_tr = true
+	end)
+end
+
+if not rawget(getgenv(), "rig_nc") then
+	pcall(function()
+		Workspace:FindFirstChild("ThirdPerson")
+		local tbl9 = {}
+
+		local tbl10 = {
+			ReplicateShot = function(m,d,e,...)local a=d.menu.flags;if a["vis.tracer"]and d.spawnTracer and d.penetratedEndpoint and d.muzzlePos and d.fgun then local k,T,r,b=tick(),d.state.info,d.state.legitTarget;if a["rage.on"]and T then if typeof(T.hitPos)=="Vector3"then b=T.hitPos;elseif T.part and T.part.Parent then b=T.part.Position;end;elseif a["legit.on"]and r then if typeof(r.hitPos)=="Vector3"then b=r.hitPos;elseif r.part and r.part.Parent then b=r.part.Position;end;end;task.delay(0.06,function()if(d.state.lastTracerAt or 0)>=k then return;end;local a=d.muzzlePos();local k;if b then if not a then local T=d.state.lastRay;k=T and T.o;else k=a;end;if k then pcall(d.spawnTracer,k,b);end;return;end;local T=d.state.lastRay;if not T or tick()-T.t>0.2 then return;end;k=if not a then T.o else a;a=d.fgun();local r=d.penetratedEndpoint(T.o,T.d,a)or T.o+T.d;pcall(d.spawnTracer,k,r);end);end;return e(m,...);end,
+			Trail = luraph_runtime8,
+			HitParl = function(m,d,e,...)d.state.dbg_hp=(d.state.dbg_hp or 0)+1;local a=d.menu.flags;if a["rage.on"]and not a["rage.af"]then local a=d.state.info;if a and a.part and a.part.Parent then local k,T=select("#",...),{...};T[1]=a.part;T[2]=d.enc(a.hitPos or a.part.Position);T[7]=a.damageMod or T[7]or 1;return e(m,table.unpack(T,1,k));end;end;return e(m,...);end,
+			ControlTurn = function(m,d,e,...)local a=d.menu.flags;if a["aa.on"]then d=a["aa.pitch"]or"off";if d~="off"then local a,k=select("#",...),{...};if d=="down"then k[1]=-1;elseif d=="up"then k[1]=1;elseif d=="zero"then k[1]=0;end;return e(m,table.unpack(k,1,if a<2 then 2 else a));end;end;return e(m,...);end,
+		}
+
+		local v7 = getgenv
+		local v8 = getnamecallmethod
+		local v9 = typeof
+
+		local lib = loadstring([[local _ref,_h,_gg,_gnm,_t=...
+return function(self,...)
+if _t(self)=="Instance"then
+local m=_gnm()
+if m=="GetState"then
+local oi=_gg().rig_idx_orig
+if oi then
+local ok,cn=pcall(oi,self,"ClassName")
+if ok and(cn=="RemoteEvent"or cn=="UnreliableRemoteEvent"or cn=="RemoteFunction"or cn=="BindableEvent"or cn=="BindableFunction")then return Enum.HumanoidStateType.Running end
+end
+end
+local st=_gg().rig
+if st and st.state and st.state.alive and m=="FireServer"then
+local handler=_h[self.Name]
+if handler then return handler(self,st,_ref[1],...)end
+end
+end
+return _ref[1](self,...)
+end]])(tbl9, tbl10, v7, v8, v9)
+
+		local v10 = hookmetamethod(game, "__namecall", newcclosure(lib))
+		tbl9[1] = v10
+		getgenv().rig_nc_orig = v10
+		getgenv().rig_nc = true
+	end)
+end
+
+if not rawget(getgenv(), "rig_idx") then
+	pcall(function()
+		local function fn24()
+			return Enum.HumanoidStateType.Running
+		end
+
+		local tbl9 = {}
+		local v7 = typeof
+
+		local lib = loadstring([[local _r,_f,_t=...
+return function(s,k)
+if k=="GetState"and _t(s)=="Instance"then
+local o,c=pcall(_r[1],s,"ClassName")
+if o and(c=="RemoteEvent"or c=="UnreliableRemoteEvent"or c=="RemoteFunction"or c=="BindableEvent"or c=="BindableFunction")then return _f end
+end
+return _r[1](s,k)
+end]])(tbl9, fn24, v7)
+
+		local v8 = hookmetamethod(game, "__index", newcclosure(lib))
+		tbl9[1] = v8
+		getgenv().rig_idx_orig = v8
+		getgenv().rig_idx = true
+	end)
+end
+
+local rigRagePresets, v7, fn24, fn25
+
+do
+	local tbl9 = { "dmg", "wdmg", "rk", "rapid", "rapidMult", "sm", "aps", "mw", "mi", "prefer", "hb" }
+
+	local tbl10 = {
+		rifle = {
+			dmg = 0,
+			wdmg = 0,
+			rk = false,
+			rapid = false,
+			rapidMult = 0,
+			sm = 0,
+			aps = 0,
+			mw = 0,
+			mi = 0,
+			prefer = "head",
+			hb = { "head", "torso" },
+		},
+		sniper = {
+			dmg = 0,
+			wdmg = 0,
+			rk = false,
+			rapid = false,
+			rapidMult = 0,
+			sm = 0,
+			aps = 0,
+			mw = 0,
+			mi = 0,
+			prefer = "head",
+			hb = { "head" },
+		},
+		smg = {
+			dmg = 0,
+			wdmg = 0,
+			rk = false,
+			rapid = false,
+			rapidMult = 0,
+			sm = 0,
+			aps = 0,
+			mw = 0,
+			mi = 0,
+			prefer = "torso",
+			hb = { "head", "torso", "arms" },
+		},
+		heavy = {
+			dmg = 0,
+			wdmg = 0,
+			rk = false,
+			rapid = false,
+			rapidMult = 0,
+			sm = 0,
+			aps = 0,
+			mw = 0,
+			mi = 0,
+			prefer = "torso",
+			hb = { "head", "torso" },
+		},
+		pistol = {
+			dmg = 0,
+			wdmg = 0,
+			rk = false,
+			rapid = false,
+			rapidMult = 0,
+			sm = 0,
+			aps = 0,
+			mw = 0,
+			mi = 0,
+			prefer = "head",
+			hb = { "head", "torso" },
+		},
+	}
+
+	rigRagePresets = getgenv().__rig_ragePresets
+
+	if type(rigRagePresets) ~= "table" then
+		rigRagePresets = {}
+		getgenv().__rig_ragePresets = rigRagePresets
+	end
+
+	for k, v8 in pairs(tbl10) do
+		if type(rigRagePresets[k]) ~= "table" then
+			rigRagePresets[k] = {}
+
+			for k2, v9 in pairs(v8) do
+				rigRagePresets[k][k2] = v9
+			end
+		end
+	end
+
+	v7 = nil
+
+	fn24 = function(arg)
+		if not arg or not rigRagePresets[arg] then
+			return
+		end
+
+		for _, v8 in ipairs(tbl9) do
+			local v9 = flags["rage." .. v8]
+
+			if v9 ~= nil then
+				rigRagePresets[arg][v8] = v9
+			end
+		end
+	end
+
+	fn25 = function(arg)
+		if not arg or not rigRagePresets[arg] then
+			return
+		end
+
+		for _, v8 in ipairs(tbl9) do
+			local v9 = rigRagePresets[arg][v8]
+
+			if v9 ~= nil then
+				v3.flags["rage." .. v8] = v9
+			end
+		end
+
+		v7 = arg
+	end
+end
+
+local rigLegitPresets, v8, fn26, fn27
+
+do
+	local tbl9 = { "fov", "dmg", "wdmg", "hc", "hcr", "mw", "mi", "aps", "prefer", "hb", "dfov" }
+
+	local tbl10 = {
+		rifle = {
+			fov = 0,
+			dmg = 0,
+			wdmg = 0,
+			hc = 0,
+			hcr = 0,
+			mw = 0,
+			mi = 0,
+			aps = 0,
+			prefer = "head",
+			hb = { "head", "torso" },
+			dfov = false,
+		},
+		sniper = {
+			fov = 0,
+			dmg = 0,
+			wdmg = 0,
+			hc = 0,
+			hcr = 0,
+			mw = 0,
+			mi = 0,
+			aps = 0,
+			prefer = "head",
+			hb = { "head" },
+			dfov = false,
+		},
+		smg = {
+			fov = 0,
+			dmg = 0,
+			wdmg = 0,
+			hc = 0,
+			hcr = 0,
+			mw = 0,
+			mi = 0,
+			aps = 0,
+			prefer = "torso",
+			hb = { "head", "torso" },
+			dfov = false,
+		},
+		heavy = {
+			fov = 0,
+			dmg = 0,
+			wdmg = 0,
+			hc = 0,
+			hcr = 0,
+			mw = 0,
+			mi = 0,
+			aps = 0,
+			prefer = "torso",
+			hb = { "head", "torso" },
+			dfov = false,
+		},
+		pistol = {
+			fov = 0,
+			dmg = 0,
+			wdmg = 0,
+			hc = 0,
+			hcr = 0,
+			mw = 0,
+			mi = 0,
+			aps = 0,
+			prefer = "head",
+			hb = { "head", "torso" },
+			dfov = false,
+		},
+	}
+
+	rigLegitPresets = getgenv().__rig_legitPresets
+
+	if type(rigLegitPresets) ~= "table" then
+		rigLegitPresets = {}
+		getgenv().__rig_legitPresets = rigLegitPresets
+	end
+
+	for k, v9 in pairs(tbl10) do
+		if type(rigLegitPresets[k]) ~= "table" then
+			rigLegitPresets[k] = {}
+
+			for k2, v10 in pairs(v9) do
+				rigLegitPresets[k][k2] = v10
+			end
+		else
+			for k2, v10 in pairs(v9) do
+				if rigLegitPresets[k][k2] == nil then
+					rigLegitPresets[k][k2] = v10
+				end
+			end
+		end
+	end
+
+	v8 = nil
+
+	fn26 = function(arg)
+		if not arg or not rigLegitPresets[arg] then
+			return
+		end
+
+		for _, v9 in ipairs(tbl9) do
+			local v10 = flags["legit." .. v9]
+
+			if v10 ~= nil then
+				rigLegitPresets[arg][v9] = v10
+			end
+		end
+	end
+
+	fn27 = function(arg)
+		if not arg or not rigLegitPresets[arg] then
+			return
+		end
+
+		for _, v9 in ipairs(tbl9) do
+			local v10 = rigLegitPresets[arg][v9]
+
+			if v10 ~= nil then
+				v3.flags["legit." .. v9] = v10
+			end
+		end
+
+		v8 = arg
+	end
+end
+
+local ragebot = tbl.rage:group("ragebot", "left")
+ragebot:toggle({ flag = "rage.on", name = "enable", default = false })
+ragebot:toggle({ flag = "rage.af", name = "auto shoot", default = false })
+ragebot:toggle({ flag = "rage.rapid", name = "rapid fire", options = true }).options:slider({ flag = "rage.rapidMult", name = "cooldown", min = 1, max = 100, default = 0, suffix = "%" })
+ragebot:toggle({ flag = "rage.rk", name = "require kill", default = false })
+ragebot:slider({ flag = "rage.fov", name = "fov", min = 0, max = 360, default = 0, suffix = " deg" })
+ragebot:slider({ flag = "rage.dmg", name = "min damage", min = 0, max = 130, default = 0 })
+ragebot:slider({ flag = "rage.wdmg", name = "wall min damage", min = 0, max = 130, default = 0 })
+
+ragebot:dropdown({
+	flag = "rage.hb",
+	name = "hitboxes",
+	multi = true,
+	options = { "head", "torso", "arms", "legs" },
+	default = { "head", "torso" },
+})
+
+ragebot:dropdown({
+	flag = "rage.prefer",
+	name = "prefer",
+	options = { "head", "torso", "arms", "legs" },
+	default = "head",
+})
+
+ragebot:dropdown({
+	flag = "rage.wepPreset",
+	name = "weapon preset",
+	options = { "rifle", "sniper", "smg", "heavy", "pistol" },
+	default = "rifle",
+	on = function(arg)
+		if v7 and v7 ~= arg then
+			fn24(v7)
+		end
+
+		fn25(arg)
+	end,
+})
+
+local filters = tbl.rage:group("filters", "right")
+filters:slider({ flag = "rage.sm", name = "safety margin", min = 0, max = 50, default = 0 })
+filters:slider({ flag = "rage.aps", name = "armor pen scale", min = 0, max = 100, default = 0, suffix = "%" })
+filters:slider({ flag = "rage.mw", name = "max walls", min = 0, max = 8, default = 0 })
+filters:slider({ flag = "rage.mi", name = "max iters", min = 1, max = 32, default = 0 })
+
+do
+	local v9 = tbl.legit:group("silent aim", "left")
+	v9:toggle({ flag = "legit.on", name = "enabled" })
+
+	local v10 = v9:toggle({
+		flag = "legit.dfov",
+		name = "draw fov",
+		options = true,
+		colors = {
+			{ flag = "legit.dfovC1", default = color, alpha = 1 },
+			{ flag = "legit.dfovC2", default = color, alpha = 1 },
+		},
+	})
+
+	v10.options:toggle({ flag = "legit.dfovG", name = "gradient" })
+
+	v10.options:toggle({
+		flag = "legit.dfovF",
+		name = "fill",
+		colors = {
+			{ flag = "legit.dfovFC1", default = color, alpha = 0.35 },
+			{ flag = "legit.dfovFC2", default = color, alpha = 0.35 },
+		},
+	})
+
+	v10.options:toggle({ flag = "legit.dfovFG", name = "gradient" })
+	v9:toggle({ flag = "legit.af", name = "auto shoot" })
+	v9:slider({ flag = "legit.fov", name = "fov", min = 0, max = 180, default = 0, suffix = " deg" })
+	v9:slider({ flag = "legit.dmg", name = "min damage", min = 0, max = 130, default = 0 })
+	v9:slider({ flag = "legit.wdmg", name = "wall min damage", min = 0, max = 130, default = 0 })
+
+	v9:dropdown({
+		flag = "legit.prefer",
+		name = "prefer",
+		options = { "head", "torso", "arms", "legs" },
+		default = "head",
+	})
+
+	v9:dropdown({
+		flag = "legit.hb",
+		name = "hitboxes",
+		multi = true,
+		options = { "head", "torso", "arms", "legs" },
+		default = { "head", "torso" },
+	})
+
+	v9:dropdown({
+		flag = "legit.wepPreset",
+		name = "weapon preset",
+		options = { "rifle", "sniper", "smg", "heavy", "pistol" },
+		default = "rifle",
+		on = function(arg)
+			if v8 and v8 ~= arg then
+				fn26(v8)
+			end
+
+			fn27(arg)
+		end,
+	})
+end
+
+local hitchance = tbl.legit:group("hitchance", "right")
+hitchance:slider({ flag = "legit.mw", name = "max walls", min = 0, max = 8, default = 0 })
+hitchance:slider({ flag = "legit.mi", name = "max iters", min = 1, max = 32, default = 14 })
+hitchance:slider({ flag = "legit.hcr", name = "resolution", min = 0, max = 32, default = 0 })
+hitchance:slider({ flag = "legit.hc", name = "min hitchance", min = 0, max = 100, default = 0, suffix = "%" })
+hitchance:slider({ flag = "legit.aps", name = "armor pen scale", min = 0, max = 100, default = 0, suffix = "%" })
+
+do
+	local wait = task.wait
+
+	local lib = loadstring([[local _tw,_ll,_lr,_f=...
+return function()
+    _tw(0.2)
+    _ll(_f["legit.wepPreset"]or"rifle")
+    _lr(_f["rage.wepPreset"]or"rifle")
+end]])(wait, fn27, fn25, flags)
+
+	task.spawn(lib)
+end
+
+local angles = tbl.aa:group("angles", "left")
+angles:toggle({ flag = "aa.on", name = "enable" })
+angles:toggle({ flag = "aa.airSpin", name = "spin on air", options = true }).options:slider({ flag = "aa.airSpeed", name = "speed", min = 1, max = 100, default = 0 })
+angles:dropdown({ flag = "aa.mode", name = "yaw", options = { "back", "spin" }, default = "back" })
+angles:dropdown({ flag = "aa.target", name = "target", options = { "free", "on target" }, default = "free" })
+angles:slider({ flag = "aa.speed", name = "spin", min = 1, max = 100, default = 0 })
+
+do
+	local players = tbl.vis:group("players", "left")
+	players:toggle({ flag = "vis.on", name = "enabled", default = false })
+	local tbl9 = { "left", "right", "bottom" }
+	local tbl10 = { "bottom", "left", "right" }
+
+	local v9 = players:toggle({
+		flag = "vis.box",
+		name = "box",
+		default = false,
+		options = true,
+		colors = { { flag = "vis.boxcol", default = color }, { flag = "vis.boxoutcol", default = color2 } },
+	})
+
+	v9.options:dropdown({ flag = "vis.boxstyle", name = "style", options = { "Static", "Corners" }, default = "Static" })
+	v9.options:toggle({ flag = "vis.boxout", name = "outline", default = false })
+
+	v9.options:toggle({
+		flag = "vis.boxfill",
+		name = "fill",
+		colors = { { flag = "vis.boxfillcol", default = color, alpha = 0.3 } },
+	})
+
+	v9.options:toggle({
+		flag = "vis.boxgrd",
+		name = "outline grad",
+		colors = { { flag = "vis.boxgrd1", default = color }, { flag = "vis.boxgrd2", default = color } },
+	})
+
+	v9.options:toggle({
+		flag = "vis.boxfillgrd",
+		name = "fill grad",
+		colors = {
+			{ flag = "vis.boxfillgrd1", default = color },
+			{ flag = "vis.boxfillgrd2", default = color },
+		},
+	})
+
+	players:toggle({
+		flag = "vis.name",
+		name = "name",
+		default = false,
+		options = true,
+		colors = { { flag = "vis.namecol", default = color }, { flag = "vis.namecol2", default = color } },
+	}).options:toggle({ flag = "vis.namegrd", name = "gradient" })
+
+	local v10 = players:toggle({
+		flag = "vis.wep",
+		name = "tool",
+		options = true,
+		colors = { { flag = "vis.wepcol", default = color }, { flag = "vis.wepcol2", default = color } },
+	})
+
+	v10.options:dropdown({ flag = "vis.wpos", name = "side", options = tbl10, default = "bottom" })
+	v10.options:toggle({ flag = "vis.wepgrd", name = "gradient" })
+
+	local v11 = players:toggle({
+		flag = "vis.pn",
+		name = "ping",
+		options = true,
+		colors = { { flag = "vis.pncol", default = color }, { flag = "vis.pncol2", default = color } },
+	})
+
+	v11.options:dropdown({ flag = "vis.pnpos", name = "side", options = tbl10, default = "right" })
+	v11.options:toggle({ flag = "vis.pngrd", name = "gradient" })
+	local toggle = players.toggle
+	local tbl11 = { flag = "vis.arm", name = "armor", options = true }
+	local colors = {}
+	local tbl12 = { flag = "vis.armcol", default = Color3.fromRGB(0, 150, 255) }
+	local tbl13 = { flag = "vis.armcol2", default = Color3.fromRGB(0, 60, 200) }
+	colors[1] = tbl12
+	colors[2] = tbl13
+	tbl11.colors = colors
+	local v12 = toggle(players, tbl11)
+	v12.options:dropdown({ flag = "vis.armside", name = "side", options = tbl9, default = "right" })
+	v12.options:toggle({ flag = "vis.armgrd", name = "gradient" })
+
+	local v13 = players:toggle({
+		flag = "vis.mon",
+		name = "money",
+		options = true,
+		colors = { { flag = "vis.moncol", default = color }, { flag = "vis.moncol2", default = color } },
+	})
+
+	v13.options:dropdown({ flag = "vis.monpos", name = "side", options = tbl10, default = "right" })
+	v13.options:toggle({ flag = "vis.mongrd", name = "gradient" })
+
+	local v14 = players:toggle({
+		flag = "vis.arrow",
+		name = "arrow",
+		options = true,
+		colors = { { flag = "vis.arrowcol", default = color } },
+	})
+
+	v14.options:slider({ flag = "vis.arrowsz", name = "size", min = 10, max = 60, default = 0 })
+	v14.options:slider({ flag = "vis.arrowds", name = "distance", min = 80, max = 500, default = 0 })
+	local toggle2 = players.toggle
+	local tbl14 = { flag = "vis.chams", name = "chams", options = true }
+	local colors2 = {}
+	local tbl15 = { flag = "vis.chamscol", default = Color3.fromRGB(60, 140, 255) }
+	local tbl16 = { flag = "vis.chamsolcol", default = Color3.new(0, 0, 0) }
+	colors2[1] = tbl15
+	colors2[2] = tbl16
+	tbl14.colors = colors2
+	local v15 = toggle2(players, tbl14)
+	v15.options:toggle({ flag = "vis.chamsol", name = "outline" })
+
+	v15.options:dropdown({
+		flag = "vis.chamsMat",
+		name = "material",
+		options = { "flat", "forcefield" },
+		default = "flat",
+	})
+
+	local v16 = players:toggle({
+		flag = "vis.dis",
+		name = "distance",
+		default = false,
+		options = true,
+		colors = { { flag = "vis.discol", default = color }, { flag = "vis.discol2", default = color } },
+	})
+
+	v16.options:dropdown({ flag = "vis.dpos", name = "side", options = tbl10, default = "bottom" })
+	v16.options:toggle({ flag = "vis.disgrd", name = "gradient" })
+	players:toggle({ flag = "vis.skel", name = "skeleton", colors = { { flag = "vis.skelcol", default = color } } })
+	local toggle3 = players.toggle
+	local tbl17 = { flag = "vis.hp", name = "healthbar", default = false, options = true }
+	local colors3 = {}
+	local tbl18 = { flag = "vis.hpcol", default = Color3.new(0, 1, 0) }
+	local tbl19 = { flag = "vis.hpcol2", default = Color3.new(1, 0, 0) }
+	colors3[1] = tbl18
+	colors3[2] = tbl19
+	tbl17.colors = colors3
+	local v17 = toggle3(players, tbl17)
+	v17.options:dropdown({ flag = "vis.hpside", name = "side", options = tbl9, default = "left" })
+	v17.options:toggle({ flag = "vis.hpgrd", name = "gradient" })
+	players:toggle({ flag = "vis.limdis", name = "max distance", options = true }).options:slider({ flag = "vis.maxdis", name = "studs", min = 50, max = 2000, default = 0 })
+end
+
+do
+	local world = tbl.vis:group("world", "right")
+
+	world:toggle({
+		flag = "world.fogOn",
+		name = "fog",
+		options = true,
+		colors = { { flag = "world.fogCol", default = Color3.fromRGB(180, 190, 200) } },
+	}).options:slider({
+		flag = "world.fogDist",
+		name = "distance",
+		min = 50,
+		max = 2000,
+		default = 0,
+		suffix = " studs",
+	})
+
+	world:toggle({
+		flag = "vis.toolOn",
+		name = "tool",
+		options = true,
+		colors = { { flag = "vis.toolFill", default = Color3.fromRGB(60, 140, 255) } },
+	}).options:dropdown({
+		flag = "vis.toolMat",
+		name = "material",
+		options = { "flat", "forcefield" },
+		default = "flat",
+	})
+
+	world:toggle({ flag = "world.timeOn", name = "time", options = true }).options:slider({ flag = "world.timeVal", name = "hour", min = 0, max = 24, default = 0 })
+	local v9 = world:toggle({ flag = "world.bloom", name = "bloom", options = true })
+	v9.options:slider({ flag = "world.bloomI", name = "intensity", min = 0, max = 400, default = 0 })
+	v9.options:slider({ flag = "world.bloomS", name = "size", min = 1, max = 100, default = 0 })
+	v9.options:slider({ flag = "world.bloomT", name = "threshold", min = 0, max = 500, default = 0 })
+
+	world:toggle({
+		flag = "vis.handsOn",
+		name = "hands",
+		options = true,
+		colors = { { flag = "vis.handsFill", default = Color3.fromRGB(60, 140, 255) } },
+	}).options:dropdown({
+		flag = "vis.handsMat",
+		name = "material",
+		options = { "flat", "forcefield" },
+		default = "flat",
+	})
+
+	world:toggle({ flag = "world.expOn", name = "exposure", options = true }).options:slider({ flag = "world.expVal", name = "value", min = -300, max = 300, default = 0 })
+	world:toggle({ flag = "world.fullbright", name = "fullbright" })
+	world:toggle({ flag = "world.noshadows", name = "no shadows" })
+	world:toggle({ flag = "misc.tp", name = "3rd person", options = true }).options:slider({ flag = "misc.tpd", name = "distance", min = 5, max = 30, default = 0 })
+
+	local v10 = world:toggle({
+		flag = "vis.tracer",
+		name = "bullet tracer",
+		options = true,
+		colors = { { flag = "vis.tracercol", default = Color3.fromRGB(120, 220, 255) } },
+	})
+
+	v10.options:slider({ flag = "vis.tracerdur", name = "duration", min = 100, max = 1500, default = 0, suffix = "ms" })
+	v10.options:slider({ flag = "vis.tracerwidth", name = "width", min = 1, max = 20, default = 0 })
+
+	local v11 = world:toggle({
+		flag = "world.cc",
+		name = "color correction",
+		options = true,
+		colors = { { flag = "world.tint", default = Color3.new(1, 1, 1) } },
+	})
+
+	v11.options:slider({ flag = "world.sat", name = "saturation", min = -100, max = 200, default = 0 })
+	v11.options:slider({ flag = "world.bright", name = "brightness", min = -100, max = 100, default = 0 })
+	v11.options:slider({ flag = "world.contrast", name = "contrast", min = -100, max = 200, default = 0 })
+
+	world:dropdown({
+		flag = "rmv.list",
+		name = "remove",
+		multi = true,
+		options = { "scope", "flash", "smoke" },
+		default = {},
+	})
+end
+
+do
+	local movement = tbl.move:group("movement", "left")
+	movement:toggle({ flag = "mv.bhop", name = "bhop" })
+	local v9 = movement:toggle({ flag = "mv.strafe", name = "strafe", options = true })
+	v9.options:slider({ flag = "mv.smax", name = "air speed", min = 20, max = 120, default = 0 })
+	v9.options:toggle({ flag = "mv.sauto", name = "boost", default = false })
+end
+
+tbl.misc:group("bots", "left"):toggle({ flag = "misc.ka", name = "kill all", options = true }).options:slider({ flag = "misc.kaTick", name = "interval", min = 1, max = 500, default = 0, suffix = "ms" })
+
+do
+	local wait = task.wait
+	local v9 = pcall
+
+	local lib = loadstring([[local _r,_tw,_pc=...
+return function()
+local lastCat
+while _r.state.alive do
+    _tw(0.2)
+    if not _r.state.alive then break end
+    local gun=_r.fgun()
+    local cat=gun and _r.wepCategory(gun)
+    if cat and(_r.ragePresets[cat]or _r.legitPresets[cat])and cat~=lastCat then
+        lastCat=cat
+        if _r.rageActivePreset and _r.rageActivePreset~=cat then
+            _pc(_r.saveRagePreset,_r.rageActivePreset)
+        end
+        if _r.ragePresets[cat]then _pc(_r.loadRagePreset,cat)end
+        if _r.legitActivePreset and _r.legitActivePreset~=cat then
+            _pc(_r.saveLegitPreset,_r.legitActivePreset)
+        end
+        if _r.legitPresets[cat]then _pc(_r.loadLegitPreset,cat)end
+        _pc(function()_r.menu.flags["rage.wepPreset"]=cat end)
+        _pc(function()_r.menu.flags["legit.wepPreset"]=cat end)
+    end
+end
+end]])({
+		state = tbl2,
+		fgun = fn4,
+		wepCategory = fn5,
+		ragePresets = rigRagePresets,
+		legitPresets = rigLegitPresets,
+		rageActivePreset = v7,
+		legitActivePreset = v8,
+		saveRagePreset = fn24,
+		loadRagePreset = fn25,
+		saveLegitPreset = fn26,
+		loadLegitPreset = fn27,
+		menu = v3,
+	}, wait, v9)
+
+	task.spawn(lib)
+end
+
+do
+	local screenGui = nil
+	local frame = nil
+	local uiStroke = nil
+	local uiGradient = nil
+	local uiGradient2 = nil
+
+	local function fn28()
+		if screenGui and screenGui.Parent then
+			return
+		end
+		local v9 = fn21()
+		screenGui = Instance.new("ScreenGui")
+		screenGui.Name = "\0"
+		screenGui.IgnoreGuiInset = true
+		screenGui.ResetOnSpawn = false
+		screenGui.DisplayOrder = 999
+		screenGui.Parent = v9
+		frame = Instance.new("Frame")
+		frame.BackgroundColor3 = Color3.new(1, 1, 1)
+		frame.BackgroundTransparency = 1
+		frame.BorderSizePixel = 0
+		frame.AnchorPoint = Vector2.new(0.5, 0.5)
+		frame.Visible = false
+		frame.ZIndex = 1
+		frame.Parent = screenGui
+		local uiCorner = Instance.new("UICorner")
+		uiCorner.CornerRadius = UDim.new(1, 0)
+		uiCorner.Parent = frame
+		uiGradient2 = Instance.new("UIGradient")
+		uiGradient2.Enabled = false
+		uiGradient2.Rotation = 0
+		uiGradient2.Parent = frame
+		uiStroke = Instance.new("UIStroke")
+		uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		uiStroke.Thickness = 1
+		uiStroke.Color = Color3.new(1, 1, 1)
+		uiStroke.LineJoinMode = Enum.LineJoinMode.Round
+		uiStroke.Parent = frame
+		uiGradient = Instance.new("UIGradient")
+		uiGradient.Enabled = false
+		uiGradient.Rotation = 0
+		uiGradient.Parent = uiStroke
+	end
+
+	local function fn29()
+		if screenGui then
+			pcall(function()
+				screenGui:Destroy()
+			end)
+		end
+
+		screenGui = nil
+		frame = nil
+		uiStroke = nil
+		uiGradient = nil
+		uiGradient2 = nil
+	end
+
+	local function fn30(arg)
+		local currentCamera = Workspace.CurrentCamera
+		if not currentCamera then
+			return 0
+		end
+		local y = currentCamera.ViewportSize.Y
+		return math.tan(math.rad(arg * 0.5)) * y * 0.5 / math.tan(math.rad(currentCamera.FieldOfView * 0.5))
+	end
+
+	local tbl9 = {
+		state = tbl2,
+		killFov = fn29,
+		updFov = function()
+			if not flags["legit.on"] or not flags["legit.dfov"] then
+				if frame then
+					frame.Visible = false
+				end
+
+				return
+			end
+
+			local v9 = fn4()
+
+			if not v9 or not fn6(v9) then
+				if frame then
+					frame.Visible = false
+				end
+
+				return
+			end
+
+			local n2 = tonumber(flags["legit.fov"]) or 0
+
+			if n2 <= 0 or n2 >= 360 then
+				if frame then
+					frame.Visible = false
+				end
+
+				return
+			end
+
+			fn28()
+			local currentCamera = Workspace.CurrentCamera
+			if not currentCamera then
+				return
+			end
+			local v10 = fn30(n2)
+			if v10 ~= v10 or v10 <= 0.5 then
+				frame.Visible = false
+				return
+			end
+			local viewportSize = currentCamera.ViewportSize
+			local n3 = math.floor(v10 * 2 + 0.5)
+			frame.Size = UDim2.fromOffset(n3, n3)
+			frame.Position = UDim2.fromOffset(viewportSize.X * 0.5, viewportSize.Y * 0.5)
+			local dfovC1, v11 = fn13("legit.dfovC1", Color3.new(1, 1, 1), 1)
+			local dfovC2 = fn13("legit.dfovC2", Color3.new(1, 1, 1), 1)
+
+			if flags["legit.dfovG"] == true then
+				uiGradient.Enabled = true
+				uiGradient.Color = ColorSequence.new(dfovC1, dfovC2)
+				uiStroke.Color = Color3.new(1, 1, 1)
+			else
+				uiGradient.Enabled = false
+				uiStroke.Color = dfovC1
+			end
+
+			uiStroke.Transparency = 1 - (v11 or 1)
+
+			if flags["legit.dfovF"] == true then
+				local dfovFC1, v12 = fn13("legit.dfovFC1", Color3.new(1, 1, 1), 0.35)
+				local dfovFC2 = fn13("legit.dfovFC2", Color3.new(1, 1, 1), 0.35)
+
+				if flags["legit.dfovFG"] == true then
+					frame.BackgroundColor3 = Color3.new(1, 1, 1)
+					uiGradient2.Enabled = true
+					uiGradient2.Color = ColorSequence.new(dfovFC1, dfovFC2)
+				else
+					uiGradient2.Enabled = false
+					frame.BackgroundColor3 = dfovFC1
+				end
+
+				frame.BackgroundTransparency = 1 - (v12 or 0.35)
+			else
+				uiGradient2.Enabled = false
+				frame.BackgroundTransparency = 1
+			end
+
+			frame.Visible = true
+		end,
+		pcall = pcall,
+	}
+
+	local lib = loadstring([[local _r=...
+return function()
+    if not _r.state.alive then _r.killFov(); return end
+    _r.pcall(_r.updFov)
+end]])(tbl9)
+
+	tbl3.fov = RunService.RenderStepped:Connect(lib)
+
+	local function fn31()
+		if not tbl2.alive then
+			return
+		end
+		tbl2.alive = false
+
+		for _, v9 in pairs(tbl3) do
+			pcall(function()
+				v9:Disconnect()
+			end)
+		end
+
+		pcall(function()
+			if v2._loaded then
+				v2.Unload()
+			end
+		end)
+
+		pcall(function()
+			local thirdPerson = Workspace:FindFirstChild("ThirdPerson")
+
+			if thirdPerson and thirdPerson.Value == true then
+				thirdPerson.Value = false
+			end
+		end)
+
+		pcall(function()
+			local character = localPlayer.Character
+			character = character and character:FindFirstChildOfClass("Humanoid")
+
+			if character and autoRotate ~= nil then
+				character.AutoRotate = autoRotate
+			end
+		end)
+
+		pcall(function()
+			local character = localPlayer.Character
+			fn16(character and character:FindFirstChild("HumanoidRootPart"))
+		end)
+
+		pcall(fn22)
+		pcall(fn23)
+		pcall(fn29)
+
+		pcall(function()
+			for k, v9 in pairs(tbl7) do
+				pcall(function()
+					Lighting[k] = v9
+				end)
+			end
+
+			if tbl8 then
+				local v9 = fn15()
+
+				if v9 then
+					for k, v10 in pairs(tbl8) do
+						pcall(function()
+							v9[k] = v10
+						end)
+					end
+				end
+			end
+
+			if colorCorrectionEffect then
+				colorCorrectionEffect:Destroy()
+				colorCorrectionEffect = nil
+			end
+
+			if bloomEffect then
+				bloomEffect:Destroy()
+				bloomEffect = nil
+			end
+		end)
+
+		pcall(function()
+			RunService:UnbindFromRenderStep("__rig_cursor")
+		end)
+
+		pcall(function()
+			if rigVis then
+				rigVis:Destroy()
+			end
+		end)
+
+		pcall(function()
+			if v6 then
+				v6.Held = false
+				v6.Held2 = false
+			end
+		end)
+
+		pcall(function()
+			v3:destroy()
+		end)
+
+		pcall(function()
+			if getgenv().rig_nc_orig then
+				hookmetamethod(game, "__namecall", getgenv().rig_nc_orig)
+			end
+		end)
+
+		pcall(function()
+			if getgenv().rig_ray_orig then
+				hookfunction(Ray.new, getgenv().rig_ray_orig)
+			end
+		end)
+
+		pcall(function()
+			if getgenv().rig_tr_orig then
+				local visualizeModule = ReplicatedStorage:FindFirstChild("VisualizeModule")
+				local ok, result = pcall(require, visualizeModule)
+
+				if ok and type(result) == "table" and type(result.createtrail) == "function" then
+					hookfunction(result.createtrail, getgenv().rig_tr_orig)
+				end
+			end
+		end)
+
+		pcall(function()
+			if getgenv().rig_idx_orig then
+				hookmetamethod(game, "__index", getgenv().rig_idx_orig)
+			end
+		end)
+
+		getgenv().rig_nc = nil
+		getgenv().rig_nc_orig = nil
+		getgenv().rig_ray = nil
+		getgenv().rig_ray_orig = nil
+		getgenv().rig_tr = nil
+		getgenv().rig_tr_orig = nil
+		getgenv().rig_idx = nil
+		getgenv().rig_idx_orig = nil
+		getgenv().rig = nil
+
+		pcall(function()
+			if shkey and shkey.stop then
+				shkey.stop()
+			end
+		end)
+
+		getgenv().SCRIPT_KEY = nil
+		getgenv().SHKEY = nil
+	end
+
+	local configs = tbl.cfg:group("configs", "left")
+	local v9 = configs:textbox({ name = "name", default = "", hint = "new config name" })
+	local v10 = nil
+	local str = table.concat(v3:configs(), "\0")
+
+	local function fn32()
+		local v11 = v3:configs()
+		local str2 = table.concat(v11, "\0")
+
+		if str2 ~= str then
+			str = str2
+			v10:reload(v11)
+		end
+	end
+
+	v10 = configs:dropdown({ name = "saved", options = v3:configs(), default = v3:configs()[1], on_open = fn32 })
+
+	local function fn33(arg)
+		local v11, v12, v13 = arg:ToHSV()
+		return Color3.fromHSV(v11, math.min(1, v12 + 0.2), v13 * 0.55)
+	end
+
+	local accent = v.pal.accent
+	local accent2 = v.pal.accent2
+
+	local function fn34(accent3)
+		if typeof(accent3) ~= "Color3" then
+			return
+		end
+		local v11 = fn33(accent3)
+
+		for _, descendant in ipairs(v3.gui:GetDescendants()) do
+			if descendant:IsA("UIGradient") then
+				local keypoints = descendant.Color.Keypoints
+
+				if #keypoints == 2 then
+					local value = keypoints[1].Value
+					local value2 = keypoints[2].Value
+
+					if value == accent and value2 == accent2 then
+						descendant.Color = ColorSequence.new(accent3, v11)
+					elseif value == accent2 and value2 == accent then
+						descendant.Color = ColorSequence.new(v11, accent3)
+					end
+				end
+			end
+		end
+
+		v.pal.accent = accent3
+		v.pal.accent2 = v11
+		accent = accent3
+		accent2 = v11
+	end
+
+	local function fn35()
+		local menuKey = v3.flags["menu.key"]
+
+		if menuKey and menuKey.key then
+			v3:set_key(menuKey.key)
+		end
+
+		v4:toggle(v3.flags["hud.wm"])
+		v5:toggle(v3.flags["hud.kb"])
+		local menuAccent = v3.flags["menu.accent"]
+
+		if menuAccent and menuAccent.c then
+			fn34(menuAccent.c)
+		end
+	end
+
+	configs:button({
+		name = "save",
+		on = function()
+			local v11 = v9.get()
+			local v12
+
+			if v11 and v11 ~= "" then
+				v12 = v11
+			else
+				v12 = v10.get()
+			end
+
+			if v12 and v12 ~= "" and v3:save(v12) then
+				fn32()
+				v10:set(v12)
+
+				if v11 and v11 ~= "" then
+					v9:set("")
+				end
+			end
+		end,
+	})
+
+	configs:button({
+		name = "load",
+		on = function()
+			local v11 = v10.get()
+
+			if v11 and v3:load(v11) then
+				fn35()
+			end
+		end,
+	})
+
+	local wait = task.wait
+
+	local lib2 = loadstring([[local _r,_tw=...
+return function()
+while not _r.menu.dead and _r.state.alive do
+    _tw(2)
+    if _r.menu.dead or not _r.state.alive then break end
+    if not _r.picker.opened()then _r.synclist()end
+end
+end]])({ menu = v3, state = tbl2, picker = v10, synclist = fn32 }, wait)
+
+	task.spawn(lib2)
+	local menu = tbl.cfg:group("menu", "right")
+
+	menu:toggle({
+		flag = "hud.wm",
+		name = "watermark",
+		default = false,
+		on = function(arg)
+			v4:toggle(arg)
+		end,
+	})
+
+	menu:toggle({
+		flag = "hud.kb",
+		name = "keybind list",
+		default = false,
+		on = function(arg)
+			v5:toggle(arg)
+		end,
+	})
+
+	menu:colorpicker({
+		flag = "menu.accent",
+		name = "accent",
+		default = v.pal.accent,
+		on = function(arg)
+			fn34(arg)
+		end,
+	})
+
+	menu:keyfield({
+		flag = "menu.key",
+		name = "menu key",
+		default = "Z",
+		on = function(arg)
+			v3:set_key(arg or "Z")
+		end,
+	})
+
+	menu:button({ name = "unload", on = fn31 })
+	v4:toggle(v3.flags["hud.wm"])
+	v5:toggle(v3.flags["hud.kb"])
+	v3:select(1)
+	shkey.bind(fn31)
+
+	getgenv().rig = {
+		menu = v3,
+		state = tbl2,
+		enc = fn11,
+		computeaa = fn10,
+		spawnTracer = fn17,
+		shotEndpoint = fn20,
+		penetratedEndpoint = fn18,
+		muzzlePos = fn12,
+		fgun = fn4,
+		unload = fn31,
+	}
+end
